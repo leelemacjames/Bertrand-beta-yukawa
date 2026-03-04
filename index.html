@@ -229,14 +229,14 @@ canvas { display: block; border-radius: 8px; }
 <div class="topbar">Gauge Potentials & Orbital Dynamics</div>
 
 <div class="hero">
-  <div class="kicker">A precession through orbital dynamics </div>
+  <div class="kicker">A procession of Orbital types</div>
   <h1>The Potential of Potentials</h1>
   <p class="deck">Every force in nature can be described by a potential. Every potential determines a frequency ratio, $\beta$. This single parameter classifies orbits, predicts confinement, and connects gravity to the strong force.</p>
 </div>
 
 <article>
 
-<p class="lead">Eddington warned us that potentials are defined in circles: potentials determine intervals, intervals require clocks, clocks involve mass, and mass is defined through potentials. Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of repute. And the frequency ratio $\beta$ is the gauge-invariant quantity that extracts the physics from the circularity.</p>
+<p class="lead">Eddington warned us that potentials are defined in circles: potentials determine intervals, intervals require clocks, clocks involve mass, and mass is defined through potentials. Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of real repute. And the frequency ratio of Bertrand, $\beta$ is the gauge-invariant quantity that extracts the physics from the circularity.</p>
 
 <p>The central idea is this: for any central-force potential $V(r) \propto r^n$, the ratio of the radial oscillation frequency to the orbital frequency is</p>
 
@@ -395,11 +395,20 @@ canvas { display: block; border-radius: 8px; }
 
 <p>In the original double-slit experiment, we observe an interference pattern based on the superposition of waves arriving on screen in phase but travelling along different path lengths. This holds whether the projectile is a set of (or indeed a single) electron(s) or a coherent set of photon(s). The fringe spacing $D \approx \lambda L/d$ depends on wavelength, slit separation, and screen distance. Particles and waves produce the same pattern.</p>
 
-<p>The Aharonov-Bohm effect is the shift in this interference pattern when a magnetic-flux-carrying solenoid is placed between the two slits. The phase $\phi$ of the wavefunction of the electrons going through each slit and onto the screen is shifted, translating the entire interference pattern. The superposition becomes:</p>
+<p>The Aharonov-Bohm effect is the shift in this interference pattern when a magnetic-flux-carrying solenoid is placed between the two slits. The key quantity is the magnetic flux $\Phi_B = \iint \mathbf{B}\cdot d\mathbf{S}$ threading through the solenoid. The electron wavefunctions passing through the two slits acquire different line integrals of the vector potential $\mathbf{A}$, and the resulting phase difference between the two paths is:</p>
 
 <div class="eq">
-  $$|\Psi\rangle = \alpha_1|\Psi_1\rangle + e^{i\Phi}\,\alpha_2|\Psi_2\rangle, \qquad \Phi = \frac{e}{\hbar}\oint \mathbf{A}\cdot d\mathbf{l} = \frac{e}{\hbar}\Phi_B$$
+  <div class="label">Aharonov-Bohm phase</div>
+  $$\delta = \frac{e}{\hbar}\oint \mathbf{A}\cdot d\mathbf{l} = \frac{e}{\hbar}\,\Phi_B$$
 </div>
+
+<p>The total wavefunction at the screen is then the superposition:</p>
+
+<div class="eq">
+  $$|\Psi\rangle = \alpha_1|\Psi_1\rangle + e^{i\delta}\,\alpha_2|\Psi_2\rangle$$
+</div>
+
+<p>where $|\Psi_1\rangle$ and $|\Psi_2\rangle$ are the amplitudes arriving via the upper and lower slits respectively. The factor $e^{i\delta}$ shifts the entire interference pattern. When $\delta = 0$, the pattern is symmetric. When $\delta = \pi$, every point where the two paths previously arrived in phase now arrives in antiphase: constructive interference becomes destructive and vice versa. The bright fringes and dark fringes swap places, inverting the pattern completely. This occurs at half a flux quantum, $\Phi_B = \Phi_0/2$, where $\Phi_0 = h/e \approx 4.14 \times 10^{-15}\;\text{Wb}$ is the magnetic flux quantum.</p>
 
 <p>The effect shows the physical nature of the vector potential $\mathbf{A}$, which is classically deemed only a convenient mathematical gauge-theoretic artifice. The electrons move in a region outside the solenoid where the magnetic field strength $\mathbf{B} = \nabla \times \mathbf{A}$ is exactly zero. There is no Lorentz force acting on the electrons. The gradient of the field potential $\mathbf{A}$, however, is nonzero, falling off as $1/r$ from the solenoid. While $\mathbf{A}$ is gauge-variant (ambiguously defined up to the addition of a gauge transformation $\mathbf{A} \to \mathbf{A} + \nabla\chi$), the resulting phase difference is gauge-independent, since it can be turned into a gauge-invariant surface integral of the magnetic field through the solenoid.</p>
 
@@ -411,11 +420,11 @@ canvas { display: block; border-radius: 8px; }
     <div class="ctrls">
       <label>Magnetic flux $\Phi_B / \Phi_0$
         <input type="range" id="abFlux" min="0" max="2" step="0.01" value="0">
-        <span class="v" id="abFluxVal">Φ = 0 (no shift)</span>
+        <span class="v" id="abFluxVal">Φ_B = 0 (no shift)</span>
       </label>
       <button id="abToggle" onclick="toggleABsetup()">Show Faraday cylinder variant</button>
     </div>
-    <p class="cap">Left: the double-slit geometry with solenoid (gold) between slits. The electrons (blue paths) travel in a region where $\mathbf{B} = 0$, yet the interference pattern shifts. Right: the resulting fringe pattern. Drag the flux slider to see the fringes translate. At $\Phi = \Phi_0/2$ the pattern inverts entirely.</p>
+    <p class="cap">Left: the double-slit geometry with solenoid (gold) between slits. The electrons (blue paths) travel in a region where $\mathbf{B} = 0$, yet the interference pattern shifts. Right: the resulting fringe pattern. Drag the flux slider: the phase difference $\delta = (e/\hbar)\Phi_B$ shifts the fringes. At $\Phi_B = \Phi_0/2$ (slider at 0.5), $\delta = \pi$ and the pattern <em>inverts</em>: bright becomes dark, dark becomes bright.</p>
   </div>
 </div>
 
@@ -911,7 +920,7 @@ function drawAB() {
 
   const flux = parseFloat(document.getElementById('abFlux').value);
   const phase = flux * Math.PI;
-  document.getElementById('abFluxVal').textContent = flux === 0 ? 'Φ = 0 (no shift)' : `Φ/Φ₀ = ${flux.toFixed(2)}`;
+  document.getElementById('abFluxVal').textContent = flux === 0 ? 'Φ_B = 0 (no shift)' : flux === 0.5 ? 'Φ_B/Φ₀ = 0.50 (δ = π, inversion!)' : `Φ_B/Φ₀ = ${flux.toFixed(2)}, δ = ${(flux).toFixed(2)}π`;
 
   // Layout: left half = experiment diagram, right half = fringe pattern
   const midX = W * 0.52;
@@ -1095,7 +1104,7 @@ function drawAB() {
   if (flux > 0) {
     abX.fillStyle = '#c9a84c';
     abX.font = 'bold 11px "IBM Plex Mono"';
-    abX.fillText(`Δφ = ${(phase / Math.PI).toFixed(2)}π`, frX + frW/2, frTop - 8);
+    abX.fillText(`δ = ${(flux).toFixed(2)}π`, frX + frW/2, frTop - 8);
   }
 
   // Setup label
