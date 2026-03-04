@@ -226,10 +226,10 @@ canvas { display: block; border-radius: 8px; }
 </head>
 <body>
 
-<div class="topbar">Gauge Potentials & Orbital Dynamics</div>
+<div class="topbar">Gauging Potentials </div>
 
 <div class="hero">
-  <div class="kicker">A procession from Planets to Quarks</div>
+  <div class="kicker">Looping through Orbital Dynamics</div>
   <h1>The Potential of Potentials</h1>
   <p class="deck">Every force in nature can be described by a potential. Every potential determines a frequency ratio, $\beta$. This single parameter classifies orbits, predicts confinement, and connects gravity to the strong force.</p>
 </div>
@@ -406,22 +406,58 @@ canvas { display: block; border-radius: 8px; }
 
 <p>In the original double-slit experiment, we observe an interference pattern based on the superposition of waves arriving on screen in phase but travelling along different path lengths. This holds whether the projectile is a set of (or indeed a single) electron(s) or a coherent set of photon(s). The fringe spacing $D \approx \lambda L/d$ depends on wavelength, slit separation, and screen distance. Particles and waves produce the same pattern.</p>
 
-<p>The Aharonov-Bohm effect is the shift in this interference pattern when a magnetic-flux-carrying solenoid is placed between the two slits. The key quantity is the magnetic flux $\Phi_B = \iint \mathbf{B}\cdot d\mathbf{S}$ threading through the solenoid. The electron wavefunctions passing through the two slits acquire different line integrals of the vector potential $\mathbf{A}$, and the resulting phase difference between the two paths is:</p>
+<h3>Dimensional prelude</h3>
+<h2>Why Flux Has Units of Action per Charge</h2>
+
+<p>Before any topology is invoked, dimensional analysis already tells us what kind of quantity magnetic flux must be in quantum mechanics. The phase of a wavefunction is dimensionless. In minimal coupling, the canonical momentum is shifted as $\mathbf{p} \to \mathbf{p} - q\mathbf{A}$, so the path-dependent phase acquired by a charge $q$ contains the factor</p>
 
 <div class="eq">
-  <div class="label">Aharonov-Bohm phase</div>
-  $$\delta = \frac{e}{\hbar}\oint \mathbf{A}\cdot d\mathbf{l} = \frac{e}{\hbar}\,\Phi_B$$
+  $$\exp\!\left(\frac{i}{\hbar}\int (\mathbf{p} - q\mathbf{A})\cdot d\mathbf{l}\right) \;\supset\; \exp\!\left(-\frac{iq}{\hbar}\int \mathbf{A}\cdot d\mathbf{l}\right)$$
 </div>
 
-<p>The total wavefunction at the screen is then the superposition:</p>
+<p>Hence $\int \mathbf{A}\cdot d\mathbf{l}$ must carry units of $\hbar/q$ = action/charge. In SI:</p>
 
 <div class="eq">
-  $$|\Psi\rangle = \alpha_1|\Psi_1\rangle + e^{i\delta}\,\alpha_2|\Psi_2\rangle$$
+  $$\left[\frac{\hbar}{q}\right] = \frac{\text{J}\cdot\text{s}}{\text{C}} = \frac{\text{V}\cdot\text{C}\cdot\text{s}}{\text{C}} = \text{V}\cdot\text{s} = \text{Wb}$$
 </div>
 
-<p>where $|\Psi_1\rangle$ and $|\Psi_2\rangle$ are the amplitudes arriving via the upper and lower slits respectively. The factor $e^{i\delta}$ shifts the entire interference pattern. When $\delta = 0$, the pattern is symmetric. When $\delta = \pi$, every point where the two paths previously arrived in phase now arrives in antiphase: constructive interference becomes destructive and vice versa. The bright fringes and dark fringes swap places, inverting the pattern completely. This occurs at half a flux quantum, $\Phi_B = \Phi_0/2$, where $\Phi_0 = h/e \approx 4.14 \times 10^{-15}\;\text{Wb}$ is the magnetic flux quantum.</p>
+<p>Magnetic flux has units of Webers. Quantum mechanics forces this upon us: the natural quantum of flux must be proportional to $\hbar/q$, and any periodicity in the AB phase must be governed by a flux scale of order $h/q$.</p>
 
-<p>The effect shows the physical nature of the vector potential $\mathbf{A}$, which is classically deemed only a convenient mathematical gauge-theoretic artifice. In the idealised AB geometry (perfect shielding, $\mathbf{B} = 0$ along the electron paths), the electrons move in a region outside the solenoid where the magnetic field strength $\mathbf{B} = \nabla \times \mathbf{A}$ vanishes. There is no Lorentz force acting on the electrons. Yet the vector potential $\mathbf{A}$ is nonzero in this region. Although $\mathbf{A}$ itself is gauge-dependent (ambiguously defined up to $\mathbf{A} \to \mathbf{A} + \nabla\chi$), the loop integral $\oint \mathbf{A}\cdot d\mathbf{l}$ is gauge-invariant and equals the enclosed magnetic flux $\Phi_B$. It is the holonomy, the integral around a closed path, that carries the physics, not the local value of the potential at any single point.</p>
+<h3>Holonomy</h3>
+<h2>Wilson Loops and the Flux Quantum</h2>
+
+<p>In the idealised Aharonov-Bohm geometry (perfect shielding, $\mathbf{B} = 0$ along the electron paths), the wavefunction acquires a <em>holonomy</em>: the $U(1)$ Wilson loop</p>
+
+<div class="eq">
+  <div class="label">Holonomy (abelian Wilson loop)</div>
+  $$\psi \;\mapsto\; \exp\!\left(\frac{iq}{\hbar}\oint_\gamma \mathbf{A}\cdot d\mathbf{l}\right)\psi$$
+</div>
+
+<p>By Stokes' theorem, the loop integral equals the enclosed flux:</p>
+
+<div class="eq">
+  $$\oint_\gamma \mathbf{A}\cdot d\mathbf{l} = \iint_S (\nabla \times \mathbf{A})\cdot d\mathbf{S} = \iint_S \mathbf{B}\cdot d\mathbf{S} = \Phi_B$$
+</div>
+
+<p>So the relative phase between the two slit-paths is</p>
+
+<div class="eq">
+  <div class="label">AB phase</div>
+  $$\delta = \frac{q}{\hbar}\,\Phi_B$$
+</div>
+
+<p>and the total wavefunction at the screen is the superposition $|\Psi\rangle = \alpha_1|\Psi_1\rangle + e^{i\delta}\,\alpha_2|\Psi_2\rangle$, where $|\Psi_1\rangle$ and $|\Psi_2\rangle$ are the amplitudes arriving via the upper and lower slits.</p>
+
+<p>Interference depends only on $\delta$ modulo $2\pi$. Therefore the physics is periodic in the enclosed flux, with period $\Phi_0$ determined by</p>
+
+<div class="eq">
+  <div class="label">The flux quantum</div>
+  $$\frac{q}{\hbar}\,\Phi_0 = 2\pi \qquad\Longrightarrow\qquad \Phi_0 = \frac{2\pi\hbar}{q} = \frac{h}{q}$$
+</div>
+
+<p>For electrons ($q = e$) this gives $\Phi_0 = h/e \approx 4.14 \times 10^{-15}\;\text{Wb}$. At half this value, $\Phi_B = \Phi_0/2$, one has $\delta = \pi$: every constructive interference point becomes destructive and vice versa. The fringe pattern inverts completely.</p>
+
+<p>The gauge principle is cleanly visible: under $\mathbf{A} \to \mathbf{A} + \nabla\chi$ with single-valued $\chi$, the loop integral $\oint_\gamma \nabla\chi\cdot d\mathbf{l} = 0$, so the holonomy is gauge-invariant even though $\mathbf{A}$ is not. The "reality" here is not the potential at a point, but the global loop invariant it defines.</p>
 
 <!-- AB VISUALISATION -->
 <div class="panel">
@@ -435,7 +471,7 @@ canvas { display: block; border-radius: 8px; }
       </label>
       <button id="abToggle" onclick="toggleABsetup()">Show Faraday cylinder variant</button>
     </div>
-    <p class="cap">Left: the double-slit geometry with solenoid (gold) between slits. The electrons (blue paths) travel in a region where $\mathbf{B} = 0$, yet the interference pattern shifts. Right: the resulting fringe pattern. Drag the flux slider: the phase difference $\delta = (e/\hbar)\Phi_B$ shifts the fringes. At $\Phi_B = \Phi_0/2$ (slider at 0.5), $\delta = \pi$ and the pattern <em>inverts</em>: bright becomes dark, dark becomes bright.</p>
+    <p class="cap">Left: the double-slit geometry with solenoid (gold) between slits. The electrons (blue paths) travel in a region where $\mathbf{B} = 0$, yet the interference pattern shifts. Right: the resulting fringe pattern. Drag the flux slider: $\delta = (q/\hbar)\Phi_B$. At $\Phi_B = \Phi_0/2$ (slider at 0.5), $\delta = \pi$ and the pattern <em>inverts</em>.</p>
   </div>
 </div>
 
@@ -443,11 +479,35 @@ canvas { display: block; border-radius: 8px; }
 
 <p>In both scenarios the electron's trajectory is guided by a gauge potential that is classically unobservable. No force acts, yet the fringes shift. The potential reaches into the force-free region and writes its signature on the interference pattern. It is no mere interlocutor.</p>
 
-<div class="pullquote">The lucky linearity of Maxwell's equations, which permits the superposition that makes interference possible, is precisely what allows the gauge potential to manifest as a physical phase. The potential is a noun masquerading as a verb: unobservable locally, yet it determines the global structure of every orbit and the phase of every quantum particle.</div>
+<div class="pullquote">The lucky linearity of Maxwell's equations, which permits the superposition that makes interference possible, is precisely what allows the gauge potential to manifest as a physical phase.</div>
+
+<div class="sep"></div>
+
+<h3>Two Loop Invariants</h3>
+<h2>From Holonomy to $\beta$</h2>
 
 <p>The Bianchi identities are the integrability conditions that keep this circular structure self-consistent. For Maxwell: $d{*}F = 0$. For Einstein: $\nabla_\mu G^{\mu\nu} = 0$. For Yang-Mills: $D_\mu F^{\mu\nu} = J^\nu$ with $D_\mu J^\mu = 0$. In each case, the integrability condition ensures that the field equations, written in terms of gauge-variant potentials, produce gauge-invariant physics. The house that Jack built does not collapse because the Bianchi identities are the mortar between the bricks.</p>
 
-<p>The $\beta$ parameter cuts through the circularity from the other direction. It is an observable frequency ratio, $\beta = \Omega_r/\Omega_\theta$: invariant under shifting the zero of energy, independent of any arbitrary choice of potential offset, and measurable through orbital precession. Just as the Aharonov-Bohm phase extracts physical content from the gauge-variant potential by integrating around a closed loop, $\beta$ extracts physical content by measuring the epicyclic curvature at a circular orbit. Both are global or structural invariants: they depend on the shape of the potential, not its local value. Eddington's circularity is not a defect but the signature of this deeper structure.</p>
+<p>There is a structural parallel between the AB holonomy and the Bertrand $\beta$ that is worth making precise. Both are loop invariants: quantities extracted by going around a closed path and asking what has changed.</p>
+
+<p>In the Aharonov-Bohm effect, the loop is a spatial circuit $\gamma$ enclosing the solenoid. The invariant is the holonomy phase $\delta = (q/\hbar)\oint_\gamma \mathbf{A}\cdot d\mathbf{l}$. It is gauge-invariant, observable (through fringe shifts), and periodic in the enclosed flux with period $\Phi_0 = h/q$.</p>
+
+<p>In orbital mechanics, the "loop" is one complete orbit: the particle returns to the same angular position after $\theta$ advances by $2\pi$. The invariant is how many times the radial degree of freedom oscillates during that loop. A particle on a nearly circular orbit in a central potential $V(r)$ oscillates radially at the <em>epicyclic frequency</em> $\kappa$, while it circulates azimuthally at the orbital frequency $\Omega$. For a circular orbit at radius $r_0$ with angular momentum $L$:</p>
+
+<div class="eq">
+  $$\Omega^2 = \frac{V'(r_0)}{r_0}, \qquad \kappa^2 = V''(r_0) + \frac{3V'(r_0)}{r_0}$$
+</div>
+
+<p>where $V'$ is the derivative of the full effective potential including the centrifugal term $L^2/(2mr^2)$, or equivalently, for the bare potential, $\kappa^2/\Omega^2 = 3 + r_0V''(r_0)/V'(r_0)$. The Bertrand parameter is their ratio:</p>
+
+<div class="eq">
+  <div class="label">$\beta$ as a loop invariant</div>
+  $$\beta^2 = \frac{\kappa^2}{\Omega^2} = 3 + \frac{r_0\,V''(r_0)}{V'(r_0)}$$
+</div>
+
+<p>This is the number of radial oscillations per orbital revolution, squared. It counts how many times the orbit "breathes" during one complete loop. When $\beta = 1$ (Kepler), the orbit breathes once and closes. When $\beta = 2$ (harmonic), it breathes twice and closes. For all other values the orbit precesses, and $\beta$ measures the precession rate per revolution, just as $\delta$ measures the phase accumulated per spatial loop.</p>
+
+<p>Both invariants are insensitive to the local value of the potential. The AB phase depends on $\oint \mathbf{A}\cdot d\mathbf{l}$, not $\mathbf{A}$ at a point. The Bertrand $\beta$ depends on the ratio $\kappa/\Omega$, not on $V$ at a point. Both are gauge-invariant in the appropriate sense: the AB phase under $\mathbf{A} \to \mathbf{A} + \nabla\chi$, and $\beta$ under $V \to V + \text{const}$ (shifting the zero of energy). Eddington's circularity is not a defect but the signature of this deeper structure: the physics lives in the loop, not at the point.</p>
 
 <p class="footnote">Companion to <a href="https://mcmurmerings.wordpress.com/2019/11/10/grasping-the-potential-of-potentials/">"Grasping the Potential of Potentials"</a> (2019) and <a href="http://dx.doi.org/10.13140/RG.2.2.34652.86408">"Multipole Potentials as Deformations of Bertrand Fixed Points"</a> (2025) by Lee McCulloch-James. The interactive $\beta$-landscape review is at <a href="https://leelemacjames.github.io/bertrandTheoremBetaScape/">leelemacjames.github.io/bertrandTheoremBetaScape</a>.</p>
 
