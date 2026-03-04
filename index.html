@@ -226,7 +226,7 @@ canvas { display: block; border-radius: 8px; }
 </head>
 <body>
 
-<div class="topbar">Orbital Dynamics & Gauge Theory</div>
+<div class="topbar">Bertrand's Gauging of Orbits</div>
 
 <div class="hero">
   <div class="kicker">Looping Through Orbital Dynamics</div>
@@ -236,11 +236,13 @@ canvas { display: block; border-radius: 8px; }
 
 <article>
 
-<p class="lead">Physics has a quiet obsession with loops. Send a planet around its star and count how many times it wobbles in and out: that ratio is $\beta$, and it tells you whether the orbit closes. Send an electron around a solenoid in a region where no force acts: the phase it accumulates, the Aharonov-Bohm holonomy, tells you the potential is physically real. In both cases, nothing observable happens at any single point along the path. The physics is in the going-around.</p>
+<p class="lead">Physics has a quiet obsession with loops. Send a planet around its star and count how many times it wobbles in and out: that ratio is $\beta$, and it tells you whether the orbit closes. Send an electron around a solenoid in a region where no force acts: the phase it accumulates, the Aharonov-Bohm holonomy, tells you the potential is physically real.</p>
 
-<p>This is not a coincidence. Potentials, the objects that encode forces, are notoriously unobservable pointwise. They are defined in circles (Eddington showed this: potentials define intervals, intervals need clocks, clocks embody mass, mass is expressed through potentials). Yet when you integrate a potential around a closed loop, something gauge-invariant falls out: a phase in quantum mechanics, a frequency ratio in orbital mechanics. The loop is the instrument that extracts physical content from a gauge-variant object. This interactive companion explores both extractions side by side.</p>
+<p>In both cases no single point along the path reveals the invariant. The physics appears only after completing the circuit.</p>
 
-<p>The word "potential" will be used in three related but distinct senses: classical central potentials $V(r)$ that generate forces via $F = -\nabla V$; gauge potentials $A_\mu$ whose physics lives in the field strength $F_{\mu\nu}$ locally but in holonomy globally (Aharonov-Bohm); and effective inter-particle potentials that arise in QFT (Yukawa, Cornell), which are not fundamental classical objects but can be structurally classified by the same diagnostic. The common thread is that each admits an invariant extracted by going around a loop.</p>
+<p>This is not a coincidence. Potentials, the mathematical objects that encode forces, contain unavoidable arbitrariness: the electromagnetic potential can be changed by a gauge transformation, while the gravitational potential is defined only up to an additive constant. Yet when a potential is integrated around a closed loop, a gauge-invariant quantity emerges. In quantum mechanics the loop yields a phase; in orbital dynamics it yields a frequency ratio. The loop is the instrument that extracts physical content from a description containing arbitrary choices. This interactive companion explores both extractions side by side.</p>
+
+<p>The word "potential" will be used in three related but distinct senses: classical central potentials $V(r)$ that generate forces via $F = -\nabla V$; gauge potentials $A_\mu$ whose physics lives in the field strength $F_{\mu\nu}$ locally but in holonomy globally; and effective inter-particle potentials that arise in QFT (Yukawa, Cornell), which are not fundamental classical objects but can be structurally classified by the same diagnostic. The common thread is that each admits an invariant extracted by going around a loop.</p>
 
 <div class="sep"></div>
 
@@ -390,19 +392,10 @@ canvas { display: block; border-radius: 8px; }
 
 <div class="sep"></div>
 
-<h3>The Circularity Resolved</h3>
-<h2>The House That Jack Built</h2>
-
-<p>Eddington laid bare the circularity at the heart of physics with a sequence worthy of a nursery rhyme. What are potentials? They are quantities derived from intervals. What are intervals? Relations measured with scales and clocks. What are scales and clocks? Embodiments of mass, momentum, and stress. What are mass, momentum, and stress? Expressions containing the potentials and their derivatives. What are potentials? See above.</p>
-
-<p>This is the house that Jack built. The potential defines the interval that requires the clock that embodies the mass that is expressed through the potential. Each concept leans on the next in a closed loop, and no concept stands on its own foundation. Newton's first law is the same: force is defined as that which disturbs rest, and rest is defined as the absence of force. As Levy observed, a scientific law is both a statement and a question with a limited range of validity.</p>
-
-<p>Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an object of physical repute. Whether one calls this "reality of the potential" or "reality of holonomy" is philosophical; the measurable invariant is the phase shift on the screen.</p>
-
-<div class="sep"></div>
-
-<h3>The Observable Gauge Potential</h3>
+<h3>The Gauge Potential</h3>
 <h2>Aharonov-Bohm and the Reality of the Potential</h2>
+
+<p>If the loop is the instrument, the Aharonov-Bohm effect is the proof of concept. It demonstrates that a gauge potential, an object containing arbitrary choices, produces a measurable invariant when integrated around a closed path. Whether one calls this "reality of the potential" or "reality of holonomy" is philosophical; the measurable quantity is the phase shift on the screen.</p>
 
 <p>In the original double-slit experiment, we observe an interference pattern based on the superposition of waves arriving on screen in phase but travelling along different path lengths. This holds whether the projectile is a set of (or indeed a single) electron(s) or a coherent set of photon(s). The fringe spacing $D \approx \lambda L/d$ depends on wavelength, slit separation, and screen distance. Particles and waves produce the same pattern.</p>
 
@@ -486,19 +479,17 @@ canvas { display: block; border-radius: 8px; }
 <h3>Two Loop Invariants</h3>
 <h2>From Holonomy to $\beta$</h2>
 
-<p>The Bianchi identities are the integrability conditions that keep this circular structure self-consistent. For Maxwell: $d{*}F = 0$. For Einstein: $\nabla_\mu G^{\mu\nu} = 0$. For Yang-Mills: $D_\mu F^{\mu\nu} = J^\nu$ with $D_\mu J^\mu = 0$. In each case, the integrability condition ensures that the field equations, written in terms of gauge-variant potentials, produce gauge-invariant physics. The house that Jack built does not collapse because the Bianchi identities are the mortar between the bricks.</p>
-
 <p>There is a structural parallel between the AB holonomy and the Bertrand $\beta$ that is worth making precise. Both are loop invariants: quantities extracted by going around a closed path and asking what has changed.</p>
 
 <p>In the Aharonov-Bohm effect, the loop is a spatial circuit $\gamma$ enclosing the solenoid. The invariant is the holonomy phase $\delta = (q/\hbar)\oint_\gamma \mathbf{A}\cdot d\mathbf{l}$. It is gauge-invariant, observable (through fringe shifts), and periodic in the enclosed flux with period $\Phi_0 = h/q$.</p>
 
-<p>In orbital mechanics, the "loop" is one complete orbit: the particle returns to the same angular position after $\theta$ advances by $2\pi$. The invariant is how many times the radial degree of freedom oscillates during that loop. A particle on a nearly circular orbit in a central potential $V(r)$ oscillates radially at the <em>epicyclic frequency</em> $\kappa$, while it circulates azimuthally at the orbital frequency $\Omega$. For a circular orbit at radius $r_0$ with angular momentum $L$:</p>
+<p>In orbital mechanics, the "loop" is one complete orbit: the particle returns to the same angular position after $\theta$ advances by $2\pi$. The invariant is how many times the radial degree of freedom oscillates during that loop. A particle on a nearly circular orbit in a central potential $V(r)$ oscillates radially at the <em>epicyclic frequency</em> $\kappa$, while it circulates azimuthally at the orbital frequency $\Omega$. For a circular orbit at radius $r_0$:</p>
 
 <div class="eq">
   $$\Omega^2 = \frac{V'(r_0)}{r_0}, \qquad \kappa^2 = V''(r_0) + \frac{3V'(r_0)}{r_0}$$
 </div>
 
-<p>where $V'$ is the derivative of the full effective potential including the centrifugal term $L^2/(2mr^2)$, or equivalently, for the bare potential, $\kappa^2/\Omega^2 = 3 + r_0V''(r_0)/V'(r_0)$. The Bertrand parameter is their ratio:</p>
+<p>The Bertrand parameter is their ratio:</p>
 
 <div class="eq">
   <div class="label">$\beta$ as a loop invariant</div>
@@ -507,7 +498,20 @@ canvas { display: block; border-radius: 8px; }
 
 <p>This is the number of radial oscillations per orbital revolution, squared. It counts how many times the orbit "breathes" during one complete loop. When $\beta = 1$ (Kepler), the orbit breathes once and closes. When $\beta = 2$ (harmonic), it breathes twice and closes. For all other values the orbit precesses, and $\beta$ measures the precession rate per revolution, just as $\delta$ measures the phase accumulated per spatial loop.</p>
 
-<p>Both invariants are insensitive to the local value of the potential. The AB phase depends on $\oint \mathbf{A}\cdot d\mathbf{l}$, not $\mathbf{A}$ at a point. The Bertrand $\beta$ depends on the ratio $\kappa/\Omega$, not on $V$ at a point. Both are gauge-invariant in the appropriate sense: the AB phase under $\mathbf{A} \to \mathbf{A} + \nabla\chi$, and $\beta$ under $V \to V + \text{const}$ (shifting the zero of energy). Eddington's circularity is not a defect but the signature of this deeper structure: the physics lives in the loop, not at the point.</p>
+<p>Both invariants are insensitive to the local value of the potential. The AB phase depends on $\oint \mathbf{A}\cdot d\mathbf{l}$, not $\mathbf{A}$ at a point. The Bertrand $\beta$ depends on the ratio $\kappa/\Omega$, not on $V$ at a point. Both are gauge-invariant in the appropriate sense: the AB phase under $\mathbf{A} \to \mathbf{A} + \nabla\chi$, and $\beta$ under $V \to V + \text{const}$ (shifting the zero of energy).</p>
+
+<div class="sep"></div>
+
+<h3>The Circularity Resolved</h3>
+<h2>The House That Jack Built</h2>
+
+<p>Eddington laid bare the circularity at the heart of physics with a sequence worthy of a nursery rhyme. What are potentials? Quantities derived from intervals. What are intervals? Relations measured with scales and clocks. What are scales and clocks? Embodiments of mass, momentum, and stress. What are mass, momentum, and stress? Expressions containing the potentials and their derivatives. What are potentials? See above.</p>
+
+<p>This is the house that Jack built. Each concept leans on the next in a closed loop, and no concept stands on its own foundation. Newton's first law has the same structure: force is defined as that which disturbs rest, and rest is defined as the absence of force. As Levy observed, a scientific law is both a statement and a question with a limited range of validity.</p>
+
+<p>What keeps the house from collapsing? The integrability conditions. For Maxwell's electrodynamics, the field strength 2-form $F = dA$ satisfies the Bianchi identity $dF = d^2A = 0$ automatically, while the dynamics lives in $d{*}F = J$. Current conservation $d^2{*}F = dJ = 0$ follows as a cohomological identity. For Einstein's gravity, the contracted Bianchi identity $\nabla_\mu G^{\mu\nu} = 0$ plays the same structural role: the field equations are self-consistent because the geometry itself enforces the conservation law. In each case, the integrability condition ensures that equations written in terms of gauge-variant potentials produce gauge-invariant physics. The Bianchi identities are the mortar between the bricks.</p>
+
+<p>And the loop invariants, the AB phase and the Bertrand $\beta$, are what you can measure from outside the house. The physics lives in the loop, not at the point. Eddington's circularity is not a defect but the signature of this deeper structure.</p>
 
 <p class="footnote">Companion to <a href="https://mcmurmerings.wordpress.com/2019/11/10/grasping-the-potential-of-potentials/">"Grasping the Potential of Potentials"</a> (2019) and <a href="http://dx.doi.org/10.13140/RG.2.2.34652.86408">"Multipole Potentials as Deformations of Bertrand Fixed Points"</a> (2025) by Lee McCulloch-James. The interactive $\beta$-landscape review is at <a href="https://leelemacjames.github.io/bertrandTheoremBetaScape/">leelemacjames.github.io/bertrandTheoremBetaScape</a>.</p>
 
