@@ -229,14 +229,14 @@ canvas { display: block; border-radius: 8px; }
 <div class="topbar">Gauge Potentials & Orbital Dynamics</div>
 
 <div class="hero">
-  <div class="kicker">A procession of Orbital types</div>
+  <div class="kicker">A procession from Planets to Quarks</div>
   <h1>The Potential of Potentials</h1>
   <p class="deck">Every force in nature can be described by a potential. Every potential determines a frequency ratio, $\beta$. This single parameter classifies orbits, predicts confinement, and connects gravity to the strong force.</p>
 </div>
 
 <article>
 
-<p class="lead">Eddington warned us that potentials are defined in circles: potentials determine intervals, intervals require clocks, clocks involve mass, and mass is defined through potentials. Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of real repute. And the frequency ratio of Bertrand, $\beta$ is the gauge-invariant quantity that extracts the physics from the circularity.</p>
+<p class="lead">Eddington warned us that potentials are defined in circles: potentials determine intervals, intervals require clocks, clocks involve mass, and mass is defined through potentials. Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of repute. And the frequency ratio $\beta$ is the gauge-invariant quantity that extracts the physics from the circularity.</p>
 
 <p>The central idea is this: for any central-force potential $V(r) \propto r^n$, the ratio of the radial oscillation frequency to the orbital frequency is</p>
 
@@ -245,7 +245,9 @@ canvas { display: block; border-radius: 8px; }
   $$\beta^2 = n + 2$$
 </div>
 
-<p>When $\beta$ is rational, orbits close. When $\beta = 1$ or $\beta = 2$, they close at <em>every</em> amplitude (Bertrand's theorem). For all other values, the orbit precesses. This classification applies not just to gravity but to every potential in the Standard Model.</p>
+<p>When $\beta$ is rational, orbits close. When $\beta = 1$ or $\beta = 2$, they close at <em>every</em> amplitude (Bertrand's theorem). For all other values, the orbit precesses.</p>
+
+<p>The word "potential" will be used here in three related but distinct senses: classical central potentials $V(r)$ that generate forces via $F = -\nabla V$; gauge potentials $A_\mu$ whose physics lives in the field strength $F_{\mu\nu}$ locally but in holonomy globally (Aharonov-Bohm); and effective inter-particle potentials that arise in QFT (Yukawa, Cornell), which are not fundamental classical objects but can be structurally classified by the same diagnostic. The common thread is that each admits an invariant extracted from a potential description: a frequency ratio $\beta = \Omega_r/\Omega_\theta$ in orbital dynamics, and a phase in the Aharonov-Bohm effect. In both cases, the potential is not directly observable pointwise, yet it organises observable structure globally.</p>
 
 <div class="sep"></div>
 
@@ -283,7 +285,7 @@ canvas { display: block; border-radius: 8px; }
     <span class="tag" style="background:rgba(212,90,59,0.2);color:var(--red);">Weak (Yukawa)</span>
     <div class="name">Short-range massive exchange</div>
     <div class="formula">V(r) = -αw e⁻ᵐʳ/r</div>
-    <div class="beta">β²(r) runs: 1 → ∞ (not power-law)</div>
+    <div class="beta">β²(r) runs: 1 → 0⁻ (finite range)</div>
   </div>
   <div class="pot-card" data-pot="cornell" onclick="selectPot('cornell')">
     <span class="tag" style="background:rgba(74,190,194,0.2);color:var(--cyan);">Strong (Cornell)</span>
@@ -333,7 +335,7 @@ canvas { display: block; border-radius: 8px; }
 
 <p>The pattern is striking. At short distances, every force looks Coulombic: $V \approx -\alpha/r$, $\beta^2 = 1$. This is asymptotic freedom for the strong force and the Newtonian limit for gravity. The forces differentiate themselves at large distances, where each potential departs from $1/r$ in its own characteristic way:</p>
 
-<p>The <strong>weak force</strong> (Yukawa) adds an exponential damping $e^{-mr}$, killing the potential beyond the Compton wavelength $1/m$ of the exchange boson. The $\beta^2$ rises rapidly from 1 and diverges: no bound orbits exist at large radius. The force has finite range.</p>
+<p>The <strong>weak force</strong> (Yukawa) adds an exponential damping $e^{-mr}$, killing the potential beyond the Compton wavelength $1/m$ of the exchange boson. The $\beta^2$ decreases from 1, crosses zero at $r \sim 1/m$, and becomes negative: beyond this radius, no stable circular orbits exist. The force has finite range, and the negative $\beta^2$ signals this instability, exactly as it does at the ISCO in Schwarzschild gravity.</p>
 
 <p>The <strong>strong force</strong> (Cornell) adds a linear term $kr$: the confining string. At small $r$, $\beta^2 \approx 1$ (Coulombic); at large $r$, $\beta^2 \to 3$ (linear). The transition is where perturbative QCD fails and confinement begins. Quarks cannot escape because $\beta^2 = 3$ means the effective potential is steep enough to prevent unbinding, but $\sqrt{3}$ is irrational, so the "orbit" never closes: the quark traces an endlessly precessing path.</p>
 
@@ -350,13 +352,22 @@ canvas { display: block; border-radius: 8px; }
 
 <p>These two runnings are the same structural phenomenon viewed from different ends. In QFT, the running coupling $\alpha(E)$ determines the effective potential at energy scale $E$, and hence $\beta$ at the corresponding distance scale $r \sim 1/E$. The RG flow in energy <em>is</em> the $\beta(r)$ flow in radius, Fourier-transformed.</p>
 
-<p>For the Cornell potential $V(r) = -\alpha_s/r + kr$:</p>
+<p>For the Cornell potential $V(r) = -\alpha_s/r + kr$, we can compute the epicyclic frequency ratio at a hypothetical circular orbit of radius $r_0$. The standard result from classical central-force dynamics gives:</p>
 
 <div class="eq">
-  $$\beta^2(r) = \frac{r V''(r) + 2V'(r)}{V'(r) + V(r)/r} \longrightarrow \begin{cases} 1 & r \to 0 \;\text{(Coulomb)} \\ 3 & r \to \infty \;\text{(confinement)} \end{cases}$$
+  <div class="label">Epicyclic frequency ratio (general)</div>
+  $$\beta^2(r_0) = 3 + \frac{r_0\,V''(r_0)}{V'(r_0)}$$
 </div>
 
-<p>The transition region, where $\beta^2$ crosses through 2 (the MOND value!), corresponds to the QCD scale $\Lambda_{\text{QCD}} \sim 200\;\text{MeV}$, where perturbative methods fail. The parallel with the galactic $a_0$ scale is structural: both mark the radius where $\beta$ departs from 1.</p>
+<p>For power laws $V \propto r^n$, this reduces to $\beta^2 = n + 2$. For the Cornell potential, with $V' = \alpha_s/r^2 + k$ and $V'' = -2\alpha_s/r^3$:</p>
+
+<div class="eq">
+  $$\beta^2(r) = \frac{\alpha_s/r^2 + 3k}{\alpha_s/r^2 + k} \longrightarrow \begin{cases} 1 & r \to 0 \;\text{(Coulomb)} \\ 3 & r \to \infty \;\text{(confinement)} \end{cases}$$
+</div>
+
+<p>The transition region, where $\beta^2$ crosses through 2, corresponds to the QCD scale $\Lambda_{\text{QCD}} \sim 200\;\text{MeV}$, where perturbative methods fail. Note that this is an effective diagnostic borrowed from orbital mechanics: the Cornell potential is an effective inter-quark potential derived from Wilson loops in lattice QCD, not a fundamental classical central force. But the $\beta^2$ ratio is well-defined wherever $V'(r_0) \neq 0$, and it classifies the local character of the potential at each scale.</p>
+
+<p>The parallel with the galactic $a_0$ scale is structural: both mark the radius where $\beta$ departs from the Coulombic fixed point at 1.</p>
 
 <!-- RUNNING BETA PANEL -->
 <div class="panel">
@@ -373,7 +384,7 @@ canvas { display: block; border-radius: 8px; }
         <span class="v" id="strTensVal">k = 1.0</span>
       </label>
     </div>
-    <p class="cap">How $\beta^2$ varies with radius for three non-power-law potentials. All start near $\beta^2 = 1$ (Coulombic) at small $r$. The Cornell potential (purple) climbs to 3 (confinement). The Yukawa (red) rises and diverges (finite range). The Kottler gravitational potential (blue) stays near 1 then drops to negative values at ISCO and cosmological horizon.</p>
+    <p class="cap">How $\beta^2$ varies with radius for three non-power-law potentials. All start near $\beta^2 = 1$ (Coulombic) at small $r$. The Cornell potential (purple) climbs to 3 (confinement). The Yukawa (red) falls through zero and goes negative (finite range, no stable orbits beyond $r \sim 1/m$). The Kottler gravitational potential (blue) stays near 1 then drops to negative values near the ISCO. Negative $\beta^2$ universally signals instability.</p>
   </div>
 </div>
 
@@ -386,7 +397,7 @@ canvas { display: block; border-radius: 8px; }
 
 <p>This is the house that Jack built. The potential defines the interval that requires the clock that embodies the mass that is expressed through the potential. Each concept leans on the next in a closed loop, and no concept stands on its own foundation. Newton's first law is the same: force is defined as that which disturbs rest, and rest is defined as the absence of force. As Levy observed, a scientific law is both a statement and a question with a limited range of validity.</p>
 
-<p>Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of repute.</p>
+<p>Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an object of physical repute. Whether one calls this "reality of the potential" or "reality of holonomy" is philosophical; the measurable invariant is the phase shift on the screen.</p>
 
 <div class="sep"></div>
 
@@ -410,7 +421,7 @@ canvas { display: block; border-radius: 8px; }
 
 <p>where $|\Psi_1\rangle$ and $|\Psi_2\rangle$ are the amplitudes arriving via the upper and lower slits respectively. The factor $e^{i\delta}$ shifts the entire interference pattern. When $\delta = 0$, the pattern is symmetric. When $\delta = \pi$, every point where the two paths previously arrived in phase now arrives in antiphase: constructive interference becomes destructive and vice versa. The bright fringes and dark fringes swap places, inverting the pattern completely. This occurs at half a flux quantum, $\Phi_B = \Phi_0/2$, where $\Phi_0 = h/e \approx 4.14 \times 10^{-15}\;\text{Wb}$ is the magnetic flux quantum.</p>
 
-<p>The effect shows the physical nature of the vector potential $\mathbf{A}$, which is classically deemed only a convenient mathematical gauge-theoretic artifice. The electrons move in a region outside the solenoid where the magnetic field strength $\mathbf{B} = \nabla \times \mathbf{A}$ is exactly zero. There is no Lorentz force acting on the electrons. The gradient of the field potential $\mathbf{A}$, however, is nonzero, falling off as $1/r$ from the solenoid. While $\mathbf{A}$ is gauge-variant (ambiguously defined up to the addition of a gauge transformation $\mathbf{A} \to \mathbf{A} + \nabla\chi$), the resulting phase difference is gauge-independent, since it can be turned into a gauge-invariant surface integral of the magnetic field through the solenoid.</p>
+<p>The effect shows the physical nature of the vector potential $\mathbf{A}$, which is classically deemed only a convenient mathematical gauge-theoretic artifice. In the idealised AB geometry (perfect shielding, $\mathbf{B} = 0$ along the electron paths), the electrons move in a region outside the solenoid where the magnetic field strength $\mathbf{B} = \nabla \times \mathbf{A}$ vanishes. There is no Lorentz force acting on the electrons. Yet the vector potential $\mathbf{A}$ is nonzero in this region. Although $\mathbf{A}$ itself is gauge-dependent (ambiguously defined up to $\mathbf{A} \to \mathbf{A} + \nabla\chi$), the loop integral $\oint \mathbf{A}\cdot d\mathbf{l}$ is gauge-invariant and equals the enclosed magnetic flux $\Phi_B$. It is the holonomy, the integral around a closed path, that carries the physics, not the local value of the potential at any single point.</p>
 
 <!-- AB VISUALISATION -->
 <div class="panel">
@@ -436,7 +447,7 @@ canvas { display: block; border-radius: 8px; }
 
 <p>The Bianchi identities are the integrability conditions that keep this circular structure self-consistent. For Maxwell: $d{*}F = 0$. For Einstein: $\nabla_\mu G^{\mu\nu} = 0$. For Yang-Mills: $D_\mu F^{\mu\nu} = J^\nu$ with $D_\mu J^\mu = 0$. In each case, the integrability condition ensures that the field equations, written in terms of gauge-variant potentials, produce gauge-invariant physics. The house that Jack built does not collapse because the Bianchi identities are the mortar between the bricks.</p>
 
-<p>The $\beta$ parameter cuts through the circularity from the other direction. It is gauge-invariant (it depends on $V''$, the curvature of the potential, not on $V$ itself), observable (it determines precession rates and orbital frequencies), and universal (it classifies every central-force potential in a single framework). Just as the Aharonov-Bohm phase extracts physical content from the gauge-variant potential by integrating around a closed loop, $\beta$ extracts physical content by measuring the curvature at a circular orbit. Both are topological in spirit: they depend on the global shape of the potential, not its local value. Eddington's circularity is not a defect but the signature of gauge invariance.</p>
+<p>The $\beta$ parameter cuts through the circularity from the other direction. It is an observable frequency ratio, $\beta = \Omega_r/\Omega_\theta$: invariant under shifting the zero of energy, independent of any arbitrary choice of potential offset, and measurable through orbital precession. Just as the Aharonov-Bohm phase extracts physical content from the gauge-variant potential by integrating around a closed loop, $\beta$ extracts physical content by measuring the epicyclic curvature at a circular orbit. Both are global or structural invariants: they depend on the shape of the potential, not its local value. Eddington's circularity is not a defect but the signature of this deeper structure.</p>
 
 <p class="footnote">Companion to <a href="https://mcmurmerings.wordpress.com/2019/11/10/grasping-the-potential-of-potentials/">"Grasping the Potential of Potentials"</a> (2019) and <a href="http://dx.doi.org/10.13140/RG.2.2.34652.86408">"Multipole Potentials as Deformations of Bertrand Fixed Points"</a> (2025) by Lee McCulloch-James. The interactive $\beta$-landscape review is at <a href="https://leelemacjames.github.io/bertrandTheoremBetaScape/">leelemacjames.github.io/bertrandTheoremBetaScape</a>.</p>
 
@@ -467,7 +478,7 @@ const potInfo = {
   harmonic: { name: 'Harmonic oscillator', beta: 2.0, betaStr: 'β² = 4, β = 2', cap: 'The $r^2$ potential: uniform density sphere via shell theorem. Orbits close as centred ellipses, breathing twice per revolution. SU(3) symmetry produces the Fradkin tensor. This is the force inside the Earth.' },
   mond: { name: 'MOND (logarithmic)', beta: Math.sqrt(2), betaStr: 'β² = 2, β = √2', cap: 'The logarithmic potential of flat rotation curves. $\\beta = \\sqrt{2}$ is irrational, so orbits never close: bounded non-repeating rosettes. Sits exactly between the two Bertrand fixed points.' },
   confine: { name: 'QCD confinement (linear)', beta: Math.sqrt(3), betaStr: 'β² = 3, β = √3', cap: 'The linear confining potential $V = kr$. Classically, $\\beta = \\sqrt{3}$: orbits precess endlessly. Quarks cannot escape because the potential grows without bound, but $\\sqrt{3}$ is irrational so the "orbit" never repeats.' },
-  yukawa: { name: 'Weak force (Yukawa)', beta: null, betaStr: 'β²(r) runs', cap: 'The Yukawa potential $V = -\\alpha e^{-mr}/r$ has a running $\\beta(r)$. At small $r$ it looks Coulombic ($\\beta \\approx 1$); the exponential kills the potential beyond the range $1/m$, driving $\\beta^2$ to infinity. No bound orbits at large radius.' },
+  yukawa: { name: 'Weak force (Yukawa)', beta: null, betaStr: 'β²(r): 1 → 0⁻', cap: 'The Yukawa potential $V = -\\alpha e^{-mr}/r$. At small $r$, Coulombic ($\\beta \\approx 1$). The exponential damping causes $\\beta^2$ to decrease and cross zero at $r \\sim 1/m$: beyond this radius no stable circular orbits exist. Negative $\\beta^2$ signals instability, just as at the ISCO.' },
   cornell: { name: 'Cornell (QCD full)', beta: null, betaStr: 'β²(r): 1 → 3', cap: 'The full QCD potential $V = -\\alpha_s/r + kr$ interpolates from Coulomb ($\\beta^2 = 1$, asymptotic freedom) to linear confinement ($\\beta^2 = 3$). The crossover at $r \\sim \\alpha_s/k$ is where perturbative QCD fails.' }
 };
 
@@ -718,23 +729,23 @@ function drawAxis() {
   });
 
   // Running β arrows
-  // Yukawa: 1 → ∞
+  // Yukawa: 1 → negative (finite range, instability)
   aX.strokeStyle = '#d45a3b';
   aX.lineWidth = 2;
   aX.setLineDash([4, 3]);
-  const yuk_y = axisY - 22;
-  aX.beginPath(); aX.moveTo(toX(1), yuk_y); aX.lineTo(toX(4.8), yuk_y); aX.stroke();
+  const yuk_y = axisY + 26;
+  aX.beginPath(); aX.moveTo(toX(1), yuk_y); aX.lineTo(toX(0), yuk_y); aX.stroke();
   aX.setLineDash([]);
-  // arrowhead
+  // arrowhead pointing left (toward 0 and below)
   aX.fillStyle = '#d45a3b';
   aX.beginPath();
-  aX.moveTo(toX(4.8), yuk_y);
-  aX.lineTo(toX(4.8) - 6, yuk_y - 4);
-  aX.lineTo(toX(4.8) - 6, yuk_y + 4);
+  aX.moveTo(toX(0), yuk_y);
+  aX.lineTo(toX(0) + 6, yuk_y - 4);
+  aX.lineTo(toX(0) + 6, yuk_y + 4);
   aX.fill();
   aX.font = '11px "IBM Plex Sans", sans-serif';
   aX.textAlign = 'left';
-  aX.fillText('Yukawa (→ ∞)', toX(2.2), yuk_y - 6);
+  aX.fillText('Yukawa (1 → 0⁻, finite range)', toX(0) + 10, yuk_y - 6);
 
   // Cornell: 1 → 3
   aX.strokeStyle = '#4abec2';
@@ -813,8 +824,10 @@ function drawRunning() {
 
   // Yukawa β²(r): V = -exp(-mr)/r
   // V' = (m/r + 1/r²)exp(-mr), V'' = -(m²/r + 2m/r² + 2/r³)exp(-mr)
-  // For circular orbit: β² from epicyclic analysis
-  // Simplified: β² ≈ 1 + mr + (mr)²/2 ... rises from 1
+  // β² = 3 + rV''/V' = 3 + r[-(m² + 2m/r + 2/r²)] / [m + 1/r]
+  //    = 3 - (m²r² + 2mr + 2)/(mr + 1)
+  //    = (1 + mr - m²r²)/(1 + mr)
+  // At r=0: β²→1. Decreases, crosses zero, goes negative (no stable orbits)
   rX2.strokeStyle = '#d45a3b';
   rX2.lineWidth = 2.5;
   rX2.beginPath();
@@ -822,10 +835,9 @@ function drawRunning() {
   for (let i = 0; i <= N; i++) {
     const r = rMin + (i/N)*(rMax - rMin);
     const mr = mYuk * r;
-    // Exact for Yukawa: β² = 1 + mr(2+mr)/(1+mr)
-    const b2 = 1 + mr * (2 + mr) / (1 + mr);
-    if (b2 > b2Max + 1) continue;
-    const x = toX(r), y = toY(Math.min(b2, b2Max));
+    const b2 = (1 + mr - mr * mr) / (1 + mr);
+    if (b2 < b2Min - 0.5) continue;
+    const x = toX(r), y = toY(Math.max(b2, b2Min));
     if (!ys) { rX2.moveTo(x, y); ys = true; } else rX2.lineTo(x, y);
   }
   rX2.stroke();
