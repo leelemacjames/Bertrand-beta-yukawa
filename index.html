@@ -226,10 +226,10 @@ canvas { display: block; border-radius: 8px; }
 </head>
 <body>
 
-<div class="topbar">Interactive Review · Gauge Potentials & Orbital Dynamics</div>
+<div class="topbar">Gauge Potentials & Orbital Dynamics</div>
 
 <div class="hero">
-  <div class="kicker">From Planets to Quarks</div>
+  <div class="kicker">A precession through orbital dynamics </div>
   <h1>The Potential of Potentials</h1>
   <p class="deck">Every force in nature can be described by a potential. Every potential determines a frequency ratio, $\beta$. This single parameter classifies orbits, predicts confinement, and connects gravity to the strong force.</p>
 </div>
@@ -386,19 +386,48 @@ canvas { display: block; border-radius: 8px; }
 
 <p>This is the house that Jack built. The potential defines the interval that requires the clock that embodies the mass that is expressed through the potential. Each concept leans on the next in a closed loop, and no concept stands on its own foundation. Newton's first law is the same: force is defined as that which disturbs rest, and rest is defined as the absence of force. As Levy observed, a scientific law is both a statement and a question with a limited range of validity.</p>
 
-<p>Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is not a mere mathematical convenience but an ontological object of repute. In the Aharonov-Bohm experiment, electrons pass on either side of a solenoid in a region where the magnetic field $\mathbf{B} = \nabla \times \mathbf{A}$ is exactly zero. There is no Lorentz force, no classical interaction whatsoever. Yet the interference pattern shifts, and the shift is determined by the circulation of the vector potential $\mathbf{A}$ around the solenoid:</p>
+<p>Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of repute.</p>
+
+<div class="sep"></div>
+
+<h3>The Observable Gauge Potential</h3>
+<h2>Aharonov-Bohm and the Reality of the Potential</h2>
+
+<p>In the original double-slit experiment, we observe an interference pattern based on the superposition of waves arriving on screen in phase but travelling along different path lengths. This holds whether the projectile is a set of (or indeed a single) electron(s) or a coherent set of photon(s). The fringe spacing $D \approx \lambda L/d$ depends on wavelength, slit separation, and screen distance. Particles and waves produce the same pattern.</p>
+
+<p>The Aharonov-Bohm effect is the shift in this interference pattern when a magnetic-flux-carrying solenoid is placed between the two slits. The phase $\phi$ of the wavefunction of the electrons going through each slit and onto the screen is shifted, translating the entire interference pattern. The superposition becomes:</p>
 
 <div class="eq">
-  $$\Delta\phi = \frac{e}{\hbar}\oint \mathbf{A}\cdot d\mathbf{l} = \frac{e}{\hbar}\Phi_B$$
+  $$|\Psi\rangle = \alpha_1|\Psi_1\rangle + e^{i\Phi}\,\alpha_2|\Psi_2\rangle, \qquad \Phi = \frac{e}{\hbar}\oint \mathbf{A}\cdot d\mathbf{l} = \frac{e}{\hbar}\Phi_B$$
 </div>
 
-<p>The potential is unobservable locally (it is gauge-variant: you can add the gradient of any scalar function without changing the physics), yet its <em>global</em> structure, the integral around a closed loop, is gauge-invariant and physically real. The electron's phase remembers the topology of the potential even in regions where the field vanishes. The circularity of the definition does not prevent the potential from reaching out and shifting the fringes on the screen.</p>
+<p>The effect shows the physical nature of the vector potential $\mathbf{A}$, which is classically deemed only a convenient mathematical gauge-theoretic artifice. The electrons move in a region outside the solenoid where the magnetic field strength $\mathbf{B} = \nabla \times \mathbf{A}$ is exactly zero. There is no Lorentz force acting on the electrons. The gradient of the field potential $\mathbf{A}$, however, is nonzero, falling off as $1/r$ from the solenoid. While $\mathbf{A}$ is gauge-variant (ambiguously defined up to the addition of a gauge transformation $\mathbf{A} \to \mathbf{A} + \nabla\chi$), the resulting phase difference is gauge-independent, since it can be turned into a gauge-invariant surface integral of the magnetic field through the solenoid.</p>
 
-<p>The Bianchi identities are the integrability conditions that keep this circular structure self-consistent. For Maxwell's electrodynamics: $d{*}F = 0$. For Einstein's gravity: $\nabla_\mu G^{\mu\nu} = 0$. For Yang-Mills (the strong force): $D_\mu F^{\mu\nu} = J^\nu$ with $D_\mu J^\mu = 0$. In each case, the integrability condition ensures that the field equations, written in terms of gauge-variant potentials, produce gauge-invariant physics. The house that Jack built does not collapse because the Bianchi identities are the mortar between the bricks.</p>
+<!-- AB VISUALISATION -->
+<div class="panel">
+  <div class="panel-head"><span class="pip" style="background:var(--cyan);"></span> Aharonov-Bohm Double-Slit</div>
+  <div class="panel-body">
+    <canvas id="abCanvas" width="860" height="400" style="width:100%;height:auto;background:var(--bg);"></canvas>
+    <div class="ctrls">
+      <label>Magnetic flux $\Phi_B / \Phi_0$
+        <input type="range" id="abFlux" min="0" max="2" step="0.01" value="0">
+        <span class="v" id="abFluxVal">Φ = 0 (no shift)</span>
+      </label>
+      <button id="abToggle" onclick="toggleABsetup()">Show Faraday cylinder variant</button>
+    </div>
+    <p class="cap">Left: the double-slit geometry with solenoid (gold) between slits. The electrons (blue paths) travel in a region where $\mathbf{B} = 0$, yet the interference pattern shifts. Right: the resulting fringe pattern. Drag the flux slider to see the fringes translate. At $\Phi = \Phi_0/2$ the pattern inverts entirely.</p>
+  </div>
+</div>
 
-<p>The $\beta$ parameter cuts through the circularity from the other direction. It is gauge-invariant (it depends on $V''$, the curvature of the potential, not on $V$ itself), observable (it determines precession rates and orbital frequencies), and universal (it classifies every central-force potential in a single framework). The Bertrand fixed points $\beta = 1$ and $\beta = 2$ are the integrable cases; everything else is a controlled departure from integrability. Just as the Aharonov-Bohm phase extracts physical content from the gauge-variant potential by integrating around a closed loop, $\beta$ extracts physical content by measuring the curvature at a circular orbit. Both are topological in spirit: they depend on the global shape of the potential, not its local value.</p>
+<p>A variant invoking Faraday's law makes the paradox sharper. Replace the solenoid with a cylinder carrying charge $+Q$, free to rotate about a fixed wire carrying $-Q$. Outside the cylinder the electric fields cancel: the electron feels no electric force. The cylinder, if it rotates, produces a magnetic field that vanishes outside it (like the field of a solenoid): the electron feels no magnetic force either. Yet the electron acts upon the cylinder: as it passes, the electron's own magnetic field induces a changing flux through the cylinder, which by Faraday's law curls an electric field around it, briefly changing its angular speed $\omega$. The effect is transient: the cylinder returns to the same $\omega$ before and after the electron passes.</p>
 
-<div class="pullquote">The potential is a noun masquerading as a verb. It is unobservable locally, yet it determines the global structure of every orbit in the universe and the phase of every quantum particle. Eddington's circularity is not a defect but the signature of gauge invariance.</div>
+<p>In both scenarios the electron's trajectory is guided by a gauge potential that is classically unobservable. No force acts, yet the fringes shift. The potential reaches into the force-free region and writes its signature on the interference pattern. It is no mere interlocutor.</p>
+
+<div class="pullquote">The lucky linearity of Maxwell's equations, which permits the superposition that makes interference possible, is precisely what allows the gauge potential to manifest as a physical phase. The potential is a noun masquerading as a verb: unobservable locally, yet it determines the global structure of every orbit and the phase of every quantum particle.</div>
+
+<p>The Bianchi identities are the integrability conditions that keep this circular structure self-consistent. For Maxwell: $d{*}F = 0$. For Einstein: $\nabla_\mu G^{\mu\nu} = 0$. For Yang-Mills: $D_\mu F^{\mu\nu} = J^\nu$ with $D_\mu J^\mu = 0$. In each case, the integrability condition ensures that the field equations, written in terms of gauge-variant potentials, produce gauge-invariant physics. The house that Jack built does not collapse because the Bianchi identities are the mortar between the bricks.</p>
+
+<p>The $\beta$ parameter cuts through the circularity from the other direction. It is gauge-invariant (it depends on $V''$, the curvature of the potential, not on $V$ itself), observable (it determines precession rates and orbital frequencies), and universal (it classifies every central-force potential in a single framework). Just as the Aharonov-Bohm phase extracts physical content from the gauge-variant potential by integrating around a closed loop, $\beta$ extracts physical content by measuring the curvature at a circular orbit. Both are topological in spirit: they depend on the global shape of the potential, not its local value. Eddington's circularity is not a defect but the signature of gauge invariance.</p>
 
 <p class="footnote">Companion to <a href="https://mcmurmerings.wordpress.com/2019/11/10/grasping-the-potential-of-potentials/">"Grasping the Potential of Potentials"</a> (2019) and <a href="http://dx.doi.org/10.13140/RG.2.2.34652.86408">"Multipole Potentials as Deformations of Bertrand Fixed Points"</a> (2025) by Lee McCulloch-James. The interactive $\beta$-landscape review is at <a href="https://leelemacjames.github.io/bertrandTheoremBetaScape/">leelemacjames.github.io/bertrandTheoremBetaScape</a>.</p>
 
@@ -861,6 +890,223 @@ function drawRunning() {
 document.getElementById('yukMass').addEventListener('input', drawRunning);
 document.getElementById('strTens').addEventListener('input', drawRunning);
 drawRunning();
+
+// ============================================================
+// AHARONOV-BOHM DOUBLE SLIT
+// ============================================================
+const abC = document.getElementById('abCanvas');
+const abX = abC.getContext('2d');
+let abSetup = 0; // 0 = solenoid, 1 = Faraday cylinder
+
+function toggleABsetup() {
+  abSetup = 1 - abSetup;
+  document.getElementById('abToggle').textContent = abSetup === 0 ? 'Show Faraday cylinder variant' : 'Show solenoid variant';
+  drawAB();
+}
+
+function drawAB() {
+  const W = abC.width, H = abC.height;
+  abX.fillStyle = '#0c0e13';
+  abX.fillRect(0, 0, W, H);
+
+  const flux = parseFloat(document.getElementById('abFlux').value);
+  const phase = flux * Math.PI;
+  document.getElementById('abFluxVal').textContent = flux === 0 ? 'Φ = 0 (no shift)' : `Φ/Φ₀ = ${flux.toFixed(2)}`;
+
+  // Layout: left half = experiment diagram, right half = fringe pattern
+  const midX = W * 0.52;
+
+  // === LEFT: Experiment schematic ===
+  // Source
+  const srcX = 60, srcY = H / 2;
+  abX.fillStyle = '#4a8ec2';
+  abX.beginPath(); abX.arc(srcX, srcY, 6, 0, Math.PI * 2); abX.fill();
+  abX.fillStyle = 'rgba(255,255,255,0.4)';
+  abX.font = '11px "IBM Plex Sans", sans-serif';
+  abX.textAlign = 'center';
+  abX.fillText('e⁻ source', srcX, srcY - 16);
+
+  // Barrier with two slits
+  const barX = 190, slitGap = 60, slitW = 14, barH = H - 60;
+  const slit1Y = H / 2 - slitGap / 2;
+  const slit2Y = H / 2 + slitGap / 2;
+
+  abX.fillStyle = '#2a2d38';
+  // Top block
+  abX.fillRect(barX - slitW/2, 30, slitW, slit1Y - 30 - slitW/2);
+  // Middle block
+  abX.fillRect(barX - slitW/2, slit1Y + slitW/2, slitW, slitGap - slitW);
+  // Bottom block
+  abX.fillRect(barX - slitW/2, slit2Y + slitW/2, slitW, barH - slit2Y + 30 - slitW/2);
+
+  // Slit openings
+  abX.strokeStyle = 'rgba(74,142,194,0.4)';
+  abX.lineWidth = 2;
+  [[slit1Y - slitW/2, slit1Y + slitW/2], [slit2Y - slitW/2, slit2Y + slitW/2]].forEach(([y1, y2]) => {
+    abX.beginPath(); abX.moveTo(barX - slitW/2, y1); abX.lineTo(barX - slitW/2, y2); abX.stroke();
+    abX.beginPath(); abX.moveTo(barX + slitW/2, y1); abX.lineTo(barX + slitW/2, y2); abX.stroke();
+  });
+
+  // Solenoid or Faraday cylinder between slits
+  const solX = barX, solY = H / 2;
+  if (abSetup === 0) {
+    // Solenoid: gold circle
+    const solR = 10;
+    const grad = abX.createRadialGradient(solX, solY, 0, solX, solY, solR);
+    grad.addColorStop(0, 'rgba(201,168,76,0.8)');
+    grad.addColorStop(1, 'rgba(201,168,76,0.3)');
+    abX.fillStyle = grad;
+    abX.beginPath(); abX.arc(solX, solY, solR, 0, Math.PI * 2); abX.fill();
+    abX.strokeStyle = '#c9a84c';
+    abX.lineWidth = 1.5;
+    abX.beginPath(); abX.arc(solX, solY, solR, 0, Math.PI * 2); abX.stroke();
+    // B field lines inside (small arrows)
+    abX.fillStyle = '#c9a84c';
+    abX.font = '9px "IBM Plex Sans"';
+    abX.fillText('B≠0', solX, solY + 1);
+    // B=0 outside label
+    abX.fillStyle = 'rgba(255,255,255,0.3)';
+    abX.font = '10px "IBM Plex Sans"';
+    abX.fillText('B=0', solX + 28, solY - 20);
+    abX.fillText('B=0', solX + 28, solY + 26);
+  } else {
+    // Faraday cylinder: concentric circles with charges
+    abX.strokeStyle = 'rgba(212,90,59,0.5)';
+    abX.lineWidth = 3;
+    abX.beginPath(); abX.arc(solX, solY, 14, 0, Math.PI * 2); abX.stroke();
+    abX.strokeStyle = 'rgba(74,142,194,0.5)';
+    abX.lineWidth = 2;
+    abX.beginPath(); abX.arc(solX, solY, 6, 0, Math.PI * 2); abX.stroke();
+    abX.fillStyle = '#d45a3b';
+    abX.font = 'bold 9px "IBM Plex Mono"';
+    abX.fillText('+Q', solX, solY + 22);
+    abX.fillStyle = '#4a8ec2';
+    abX.fillText('-Q', solX, solY - 18);
+    // Rotation arrow
+    abX.strokeStyle = 'rgba(201,168,76,0.5)';
+    abX.lineWidth = 1;
+    abX.beginPath(); abX.arc(solX, solY, 18, -0.5, 1.5); abX.stroke();
+    abX.fillStyle = 'rgba(201,168,76,0.5)';
+    abX.beginPath();
+    const ax = solX + 18 * Math.cos(1.5), ay = solY + 18 * Math.sin(1.5);
+    abX.moveTo(ax, ay);
+    abX.lineTo(ax - 5, ay - 3);
+    abX.lineTo(ax - 2, ay + 4);
+    abX.fill();
+    abX.fillStyle = 'rgba(255,255,255,0.3)';
+    abX.font = '10px "IBM Plex Sans"';
+    abX.fillText('E=0, B=0', solX + 30, solY);
+    abX.fillText('outside', solX + 30, solY + 13);
+  }
+
+  // Electron paths (curved lines through slits to screen)
+  const scrX = midX - 30;
+  const scrH = H - 80;
+  const scrTop = 40;
+
+  // Path 1: through upper slit
+  abX.strokeStyle = 'rgba(74,142,194,0.35)';
+  abX.lineWidth = 1.5;
+  abX.beginPath();
+  abX.moveTo(srcX, srcY);
+  abX.quadraticCurveTo(barX - 20, slit1Y, barX + slitW/2 + 5, slit1Y);
+  abX.stroke();
+  // Fan out from upper slit
+  for (let i = -3; i <= 3; i++) {
+    const ty = H/2 + i * scrH/7;
+    abX.strokeStyle = `rgba(74,142,194,${0.15 + 0.05 * (3 - Math.abs(i))})`;
+    abX.beginPath();
+    abX.moveTo(barX + slitW/2 + 5, slit1Y);
+    abX.quadraticCurveTo((barX + scrX) / 2, (slit1Y + ty) / 2 - 10, scrX, ty);
+    abX.stroke();
+  }
+
+  // Path 2: through lower slit
+  abX.beginPath();
+  abX.strokeStyle = 'rgba(74,142,194,0.35)';
+  abX.moveTo(srcX, srcY);
+  abX.quadraticCurveTo(barX - 20, slit2Y, barX + slitW/2 + 5, slit2Y);
+  abX.stroke();
+  for (let i = -3; i <= 3; i++) {
+    const ty = H/2 + i * scrH/7;
+    abX.strokeStyle = `rgba(74,142,194,${0.15 + 0.05 * (3 - Math.abs(i))})`;
+    abX.beginPath();
+    abX.moveTo(barX + slitW/2 + 5, slit2Y);
+    abX.quadraticCurveTo((barX + scrX) / 2, (slit2Y + ty) / 2 + 10, scrX, ty);
+    abX.stroke();
+  }
+
+  // A-field lines (circles around solenoid, fading)
+  if (flux > 0) {
+    for (let rr = 22; rr < 80; rr += 12) {
+      abX.strokeStyle = `rgba(201,168,76,${0.08 * (1 - rr/80) * flux})`;
+      abX.lineWidth = 1;
+      abX.beginPath(); abX.arc(solX, solY, rr, 0, Math.PI * 2); abX.stroke();
+    }
+    abX.fillStyle = 'rgba(201,168,76,0.3)';
+    abX.font = '10px "IBM Plex Mono"';
+    abX.textAlign = 'left';
+    abX.fillText('A ∝ 1/r', solX + 35, solY - 38);
+  }
+
+  // === RIGHT: Interference fringes ===
+  const frX = midX + 40;
+  const frW = W - frX - 30;
+  const frH = scrH;
+  const frTop = scrTop;
+
+  // Screen background
+  abX.fillStyle = '#14161d';
+  abX.fillRect(frX, frTop, frW, frH);
+  abX.strokeStyle = 'rgba(255,255,255,0.1)';
+  abX.strokeRect(frX, frTop, frW, frH);
+
+  // Compute interference pattern
+  // I(y) = cos²(πd·y/(λL) + Φ/2) with envelope
+  const lambda = 0.03; // effective
+  const d_slit = 0.15;
+  const L = 1.0;
+  const N_fr = 300;
+  for (let i = 0; i < N_fr; i++) {
+    const y = (i / N_fr - 0.5) * 2; // -1 to 1
+    const env = Math.exp(-y * y * 3); // single-slit envelope
+    const interference = Math.cos(Math.PI * d_slit * y / lambda + phase / 2);
+    const intensity = env * interference * interference;
+    const barWidth = intensity * frW * 0.85;
+    const py = frTop + (i / N_fr) * frH;
+    const rowH = frH / N_fr + 0.5;
+
+    // Intensity bar (horizontal, from left edge)
+    abX.fillStyle = `rgba(74,142,194,${intensity * 0.9})`;
+    abX.fillRect(frX, py, barWidth, rowH);
+
+    // White core for bright fringes
+    if (intensity > 0.5) {
+      abX.fillStyle = `rgba(255,255,255,${(intensity - 0.5) * 0.4})`;
+      abX.fillRect(frX, py, barWidth * 0.6, rowH);
+    }
+  }
+
+  // Labels
+  abX.fillStyle = 'rgba(255,255,255,0.4)';
+  abX.font = '11px "IBM Plex Sans", sans-serif';
+  abX.textAlign = 'center';
+  abX.fillText('screen', frX + frW/2, frTop + frH + 18);
+  if (flux > 0) {
+    abX.fillStyle = '#c9a84c';
+    abX.font = 'bold 11px "IBM Plex Mono"';
+    abX.fillText(`Δφ = ${(phase / Math.PI).toFixed(2)}π`, frX + frW/2, frTop - 8);
+  }
+
+  // Setup label
+  abX.fillStyle = 'rgba(255,255,255,0.3)';
+  abX.font = '11px "IBM Plex Sans"';
+  abX.textAlign = 'left';
+  abX.fillText(abSetup === 0 ? 'Solenoid variant' : 'Faraday cylinder variant', 16, H - 12);
+}
+
+document.getElementById('abFlux').addEventListener('input', drawAB);
+drawAB();
 </script>
 </body>
 </html>
