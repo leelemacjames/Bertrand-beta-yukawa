@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Potential of Potentials — From Orbits to Quarks</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0e13;
+  --surface: #14161d;
+  --card: #1a1d27;
+  --text: #d4d0c8;
+  --bright: #eae6db;
+  --muted: #7a7567;
+  --red: #d45a3b;
+  --blue: #4a8ec2;
+  --green: #3da67a;
+  --gold: #c9a84c;
+  --purple: #9b6dbf;
+  --cyan: #4abec2;
+  --border: #2a2d38;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hero {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 80px 24px 50px;
+  text-align: center;
+}
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 900;
+  color: var(--bright);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+.deck {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+article { max-width: 760px; margin: 0 auto; padding: 0 24px 100px; }
+
+h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--bright);
+  margin: 55px 0 16px;
+  line-height: 1.25;
+}
+h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 50px 0 10px;
+}
+
+p { margin-bottom: 18px; }
+.lead { font-size: 20px; font-weight: 300; color: var(--bright); }
+
+.pullquote {
+  border-left: 3px solid var(--gold);
+  padding: 2px 0 2px 22px;
+  margin: 36px 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--bright);
+}
+
+.eq {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 24px;
+  margin: 24px 0;
+  text-align: center;
+}
+.eq .label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 36px -50px;
+  overflow: hidden;
+}
+@media (max-width: 860px) { .panel { margin: 36px -8px; } }
+.panel-head {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bright);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.panel-head .pip { width: 7px; height: 7px; border-radius: 50%; }
+.panel-body { padding: 24px; }
+
+canvas { display: block; border-radius: 8px; }
+
+.ctrls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  align-items: center;
+}
+.ctrls label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-weight: 500; }
+.ctrls input[type="range"] { width: 130px; accent-color: var(--gold); }
+.ctrls .v { font-family: var(--mono); font-size: 13px; color: var(--bright); }
+.ctrls button {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.ctrls button:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.ctrls button.on { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+.cap { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+.sep { width: 36px; height: 2px; background: var(--gold); margin: 55px auto; }
+
+/* Potential cards grid */
+.pot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+@media (max-width: 600px) { .pot-grid { grid-template-columns: 1fr; } }
+.pot-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: 0.2s;
+  position: relative;
+}
+.pot-card:hover, .pot-card.active { border-color: var(--gold); }
+.pot-card .tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.pot-card .name { font-weight: 600; color: var(--bright); font-size: 15px; margin-bottom: 4px; }
+.pot-card .formula { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.pot-card .beta { font-family: var(--mono); font-size: 13px; color: var(--gold); margin-top: 4px; }
+
+.footnote {
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 40px;
+}
+.footnote a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="topbar">Interactive Review · Gauge Potentials & Orbital Dynamics</div>
+
+<div class="hero">
+  <div class="kicker">From Planets to Quarks</div>
+  <h1>The Potential of Potentials</h1>
+  <p class="deck">Every force in nature can be described by a potential. Every potential determines a frequency ratio, $\beta$. This single parameter classifies orbits, predicts confinement, and connects gravity to the strong force.</p>
+</div>
+
+<article>
+
+<p class="lead">Eddington warned us that potentials are defined in circles: potentials determine intervals, intervals require clocks, clocks involve mass, and mass is defined through potentials. Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of repute. And the frequency ratio $\beta$ is the gauge-invariant quantity that extracts the physics from the circularity.</p>
+
+<p>The central idea is this: for any central-force potential $V(r) \propto r^n$, the ratio of the radial oscillation frequency to the orbital frequency is</p>
+
+<div class="eq">
+  <div class="label">The frequency ratio</div>
+  $$\beta^2 = n + 2$$
+</div>
+
+<p>When $\beta$ is rational, orbits close. When $\beta = 1$ or $\beta = 2$, they close at <em>every</em> amplitude (Bertrand's theorem). For all other values, the orbit precesses. This classification applies not just to gravity but to every potential in the Standard Model.</p>
+
+<div class="sep"></div>
+
+<h3>The Catalogue</h3>
+<h2>Six Potentials, One Parameter</h2>
+
+<p>The fundamental potentials of nature, from the Newtonian $1/r$ through the Standard Model gauge potentials to the MOND logarithmic form, can each be assigned a $\beta^2$ value. Click any card to see its orbit and potential shape:</p>
+
+<div class="pot-grid">
+  <div class="pot-card active" data-pot="newton" onclick="selectPot('newton')">
+    <span class="tag" style="background:rgba(74,142,194,0.2);color:var(--blue);">Gravity</span>
+    <div class="name">Newtonian / Coulomb</div>
+    <div class="formula">V(r) = -GM/r = -α/r</div>
+    <div class="beta">β² = 1, β = 1 — closed ellipses</div>
+  </div>
+  <div class="pot-card" data-pot="harmonic" onclick="selectPot('harmonic')">
+    <span class="tag" style="background:rgba(61,166,122,0.2);color:var(--green);">Harmonic</span>
+    <div class="name">Uniform sphere (shell theorem)</div>
+    <div class="formula">V(r) = ½mω²r²</div>
+    <div class="beta">β² = 4, β = 2 — centred ellipses</div>
+  </div>
+  <div class="pot-card" data-pot="mond" onclick="selectPot('mond')">
+    <span class="tag" style="background:rgba(201,168,76,0.2);color:var(--gold);">MOND</span>
+    <div class="name">Modified gravity (logarithmic)</div>
+    <div class="formula">V(r) = √(GMa₀) ln(r/GM)</div>
+    <div class="beta">β² = 2, β = √2 — non-closing rosette</div>
+  </div>
+  <div class="pot-card" data-pot="confine" onclick="selectPot('confine')">
+    <span class="tag" style="background:rgba(155,109,191,0.2);color:var(--purple);">Strong (confining)</span>
+    <div class="name">QCD linear confinement</div>
+    <div class="formula">V(r) = kr (string tension)</div>
+    <div class="beta">β² = 3, β = √3 — precessing rosette</div>
+  </div>
+  <div class="pot-card" data-pot="yukawa" onclick="selectPot('yukawa')">
+    <span class="tag" style="background:rgba(212,90,59,0.2);color:var(--red);">Weak (Yukawa)</span>
+    <div class="name">Short-range massive exchange</div>
+    <div class="formula">V(r) = -αw e⁻ᵐʳ/r</div>
+    <div class="beta">β²(r) runs: 1 → ∞ (not power-law)</div>
+  </div>
+  <div class="pot-card" data-pot="cornell" onclick="selectPot('cornell')">
+    <span class="tag" style="background:rgba(74,190,194,0.2);color:var(--cyan);">Strong (Cornell)</span>
+    <div class="name">QCD: Coulomb + confinement</div>
+    <div class="formula">V(r) = -αs/r + kr</div>
+    <div class="beta">β²(r) runs: 1 → 3 (Coulomb → string)</div>
+  </div>
+</div>
+
+<!-- POTENTIAL + ORBIT PANEL -->
+<div class="panel">
+  <div class="panel-head"><span class="pip" style="background:var(--gold);"></span> Potential Shape & Orbital Trace</div>
+  <div class="panel-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <canvas id="potCanvas" width="420" height="380" style="width:100%;height:auto;background:var(--bg);"></canvas>
+      <canvas id="orbCanvas" width="420" height="380" style="width:100%;height:auto;background:var(--bg);"></canvas>
+    </div>
+    <div class="ctrls">
+      <label>Eccentricity
+        <input type="range" id="eccSlider" min="0.05" max="0.55" step="0.01" value="0.3">
+        <span class="v" id="eccVal">e = 0.30</span>
+      </label>
+      <label id="paramLabel">Yukawa range (1/m)
+        <input type="range" id="paramSlider" min="0.2" max="5" step="0.05" value="2">
+        <span class="v" id="paramVal">1/m = 2.0</span>
+      </label>
+    </div>
+    <p class="cap" id="potCaption">Newtonian/Coulomb: $V \propto -1/r$, $\beta = 1$. The orbit closes as a perfect ellipse. This is the shared structure of Kepler orbits and the hydrogen atom.</p>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<h3>The $\beta^2$ Landscape</h3>
+<h2>All Forces on One Axis</h2>
+
+<p>Plotting every potential on a single $\beta^2$ axis reveals the structure:</p>
+
+<!-- BETA AXIS PANEL -->
+<div class="panel">
+  <div class="panel-head"><span class="pip" style="background:var(--gold);"></span> The β² Classification of Fundamental Potentials</div>
+  <div class="panel-body">
+    <canvas id="axisCanvas" width="860" height="300" style="width:100%;height:auto;background:var(--bg);"></canvas>
+    <p class="cap">The two Bertrand fixed points ($\beta^2 = 1$ and $\beta^2 = 4$) are the only values at which orbits close at all amplitudes. Gravity, Coulomb, and the short-range strong force all sit at $\beta^2 = 1$. The QCD confinement potential sits at $\beta^2 = 3$; the MOND logarithmic at $\beta^2 = 2$. The Yukawa and Cornell potentials have running $\beta^2$ that interpolates between regimes.</p>
+  </div>
+</div>
+
+<p>The pattern is striking. At short distances, every force looks Coulombic: $V \approx -\alpha/r$, $\beta^2 = 1$. This is asymptotic freedom for the strong force and the Newtonian limit for gravity. The forces differentiate themselves at large distances, where each potential departs from $1/r$ in its own characteristic way:</p>
+
+<p>The <strong>weak force</strong> (Yukawa) adds an exponential damping $e^{-mr}$, killing the potential beyond the Compton wavelength $1/m$ of the exchange boson. The $\beta^2$ rises rapidly from 1 and diverges: no bound orbits exist at large radius. The force has finite range.</p>
+
+<p>The <strong>strong force</strong> (Cornell) adds a linear term $kr$: the confining string. At small $r$, $\beta^2 \approx 1$ (Coulombic); at large $r$, $\beta^2 \to 3$ (linear). The transition is where perturbative QCD fails and confinement begins. Quarks cannot escape because $\beta^2 = 3$ means the effective potential is steep enough to prevent unbinding, but $\sqrt{3}$ is irrational, so the "orbit" never closes: the quark traces an endlessly precessing path.</p>
+
+<p><strong>MOND</strong> sits at $\beta^2 = 2$, exactly halfway between the Bertrand fixed points. The logarithmic potential is the unique case where $\beta^2 = 2$ everywhere: a global constant, but not a Bertrand value. Orbits are bounded, non-closing, and non-precessing in a particular sense: the precession rate is constant, unlike the running $\beta(r)$ of realistic systems.</p>
+
+<div class="pullquote">At short distances, every force in nature is Coulombic. The $\beta^2 = 1$ fixed point is universal. The forces differentiate themselves by how they depart from it.</div>
+
+<div class="sep"></div>
+
+<h3>Running Couplings, Running $\beta$</h3>
+<h2>The Analogy with Renormalisation</h2>
+
+<p>The coupling constants of the Standard Model run with the energy scale at which they are observed. The strong coupling $\alpha_s(E)$ decreases at high energy (asymptotic freedom) and blows up at low energy (confinement). In the Bertrand framework, $\beta(r)$ runs with radius: it equals 1 at small $r$ and departs as the potential changes character.</p>
+
+<p>These two runnings are the same structural phenomenon viewed from different ends. In QFT, the running coupling $\alpha(E)$ determines the effective potential at energy scale $E$, and hence $\beta$ at the corresponding distance scale $r \sim 1/E$. The RG flow in energy <em>is</em> the $\beta(r)$ flow in radius, Fourier-transformed.</p>
+
+<p>For the Cornell potential $V(r) = -\alpha_s/r + kr$:</p>
+
+<div class="eq">
+  $$\beta^2(r) = \frac{r V''(r) + 2V'(r)}{V'(r) + V(r)/r} \longrightarrow \begin{cases} 1 & r \to 0 \;\text{(Coulomb)} \\ 3 & r \to \infty \;\text{(confinement)} \end{cases}$$
+</div>
+
+<p>The transition region, where $\beta^2$ crosses through 2 (the MOND value!), corresponds to the QCD scale $\Lambda_{\text{QCD}} \sim 200\;\text{MeV}$, where perturbative methods fail. The parallel with the galactic $a_0$ scale is structural: both mark the radius where $\beta$ departs from 1.</p>
+
+<!-- RUNNING BETA PANEL -->
+<div class="panel">
+  <div class="panel-head"><span class="pip" style="background:var(--gold);"></span> Running β²(r) for Yukawa, Cornell, and Kottler</div>
+  <div class="panel-body">
+    <canvas id="runCanvas" width="860" height="380" style="width:100%;height:auto;background:var(--bg);"></canvas>
+    <div class="ctrls">
+      <label>Yukawa mass (m)
+        <input type="range" id="yukMass" min="0.1" max="3" step="0.05" value="1">
+        <span class="v" id="yukMassVal">m = 1.0</span>
+      </label>
+      <label>String tension (k)
+        <input type="range" id="strTens" min="0.1" max="3" step="0.05" value="1">
+        <span class="v" id="strTensVal">k = 1.0</span>
+      </label>
+    </div>
+    <p class="cap">How $\beta^2$ varies with radius for three non-power-law potentials. All start near $\beta^2 = 1$ (Coulombic) at small $r$. The Cornell potential (purple) climbs to 3 (confinement). The Yukawa (red) rises and diverges (finite range). The Kottler gravitational potential (blue) stays near 1 then drops to negative values at ISCO and cosmological horizon.</p>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<h3>The Circularity Resolved</h3>
+<h2>The House That Jack Built</h2>
+
+<p>Eddington laid bare the circularity at the heart of physics with a sequence worthy of a nursery rhyme. What are potentials? They are quantities derived from intervals. What are intervals? Relations measured with scales and clocks. What are scales and clocks? Embodiments of mass, momentum, and stress. What are mass, momentum, and stress? Expressions containing the potentials and their derivatives. What are potentials? See above.</p>
+
+<p>This is the house that Jack built. The potential defines the interval that requires the clock that embodies the mass that is expressed through the potential. Each concept leans on the next in a closed loop, and no concept stands on its own foundation. Newton's first law is the same: force is defined as that which disturbs rest, and rest is defined as the absence of force. As Levy observed, a scientific law is both a statement and a question with a limited range of validity.</p>
+
+<p>Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is not a mere mathematical convenience but an ontological object of repute. In the Aharonov-Bohm experiment, electrons pass on either side of a solenoid in a region where the magnetic field $\mathbf{B} = \nabla \times \mathbf{A}$ is exactly zero. There is no Lorentz force, no classical interaction whatsoever. Yet the interference pattern shifts, and the shift is determined by the circulation of the vector potential $\mathbf{A}$ around the solenoid:</p>
+
+<div class="eq">
+  $$\Delta\phi = \frac{e}{\hbar}\oint \mathbf{A}\cdot d\mathbf{l} = \frac{e}{\hbar}\Phi_B$$
+</div>
+
+<p>The potential is unobservable locally (it is gauge-variant: you can add the gradient of any scalar function without changing the physics), yet its <em>global</em> structure, the integral around a closed loop, is gauge-invariant and physically real. The electron's phase remembers the topology of the potential even in regions where the field vanishes. The circularity of the definition does not prevent the potential from reaching out and shifting the fringes on the screen.</p>
+
+<p>The Bianchi identities are the integrability conditions that keep this circular structure self-consistent. For Maxwell's electrodynamics: $d{*}F = 0$. For Einstein's gravity: $\nabla_\mu G^{\mu\nu} = 0$. For Yang-Mills (the strong force): $D_\mu F^{\mu\nu} = J^\nu$ with $D_\mu J^\mu = 0$. In each case, the integrability condition ensures that the field equations, written in terms of gauge-variant potentials, produce gauge-invariant physics. The house that Jack built does not collapse because the Bianchi identities are the mortar between the bricks.</p>
+
+<p>The $\beta$ parameter cuts through the circularity from the other direction. It is gauge-invariant (it depends on $V''$, the curvature of the potential, not on $V$ itself), observable (it determines precession rates and orbital frequencies), and universal (it classifies every central-force potential in a single framework). The Bertrand fixed points $\beta = 1$ and $\beta = 2$ are the integrable cases; everything else is a controlled departure from integrability. Just as the Aharonov-Bohm phase extracts physical content from the gauge-variant potential by integrating around a closed loop, $\beta$ extracts physical content by measuring the curvature at a circular orbit. Both are topological in spirit: they depend on the global shape of the potential, not its local value.</p>
+
+<div class="pullquote">The potential is a noun masquerading as a verb. It is unobservable locally, yet it determines the global structure of every orbit in the universe and the phase of every quantum particle. Eddington's circularity is not a defect but the signature of gauge invariance.</div>
+
+<p class="footnote">Companion to <a href="https://mcmurmerings.wordpress.com/2019/11/10/grasping-the-potential-of-potentials/">"Grasping the Potential of Potentials"</a> (2019) and <a href="http://dx.doi.org/10.13140/RG.2.2.34652.86408">"Multipole Potentials as Deformations of Bertrand Fixed Points"</a> (2025) by Lee McCulloch-James. The interactive $\beta$-landscape review is at <a href="https://leelemacjames.github.io/bertrandTheoremBetaScape/">leelemacjames.github.io/bertrandTheoremBetaScape</a>.</p>
+
+</article>
+
+<script>
+// ============================================================
+// POTENTIAL + ORBIT PANEL
+// ============================================================
+const potC = document.getElementById('potCanvas');
+const pX = potC.getContext('2d');
+const orbC = document.getElementById('orbCanvas');
+const oX = orbC.getContext('2d');
+
+let currentPot = 'newton';
+let ecc = 0.3;
+let param = 2;
+let orbTheta = 0;
+const orbTrail = [];
+
+const potColors = {
+  newton: '#4a8ec2', harmonic: '#3da67a', mond: '#c9a84c',
+  confine: '#9b6dbf', yukawa: '#d45a3b', cornell: '#4abec2'
+};
+
+const potInfo = {
+  newton: { name: 'Newtonian / Coulomb', beta: 1.0, betaStr: 'β² = 1, β = 1', cap: 'The $1/r$ potential: gravity and electrostatics share the same structure. Orbits close as perfect ellipses. The hydrogen atom and the Kepler problem have identical mathematics, including the SO(4) hidden symmetry that produces the Runge-Lenz vector.' },
+  harmonic: { name: 'Harmonic oscillator', beta: 2.0, betaStr: 'β² = 4, β = 2', cap: 'The $r^2$ potential: uniform density sphere via shell theorem. Orbits close as centred ellipses, breathing twice per revolution. SU(3) symmetry produces the Fradkin tensor. This is the force inside the Earth.' },
+  mond: { name: 'MOND (logarithmic)', beta: Math.sqrt(2), betaStr: 'β² = 2, β = √2', cap: 'The logarithmic potential of flat rotation curves. $\\beta = \\sqrt{2}$ is irrational, so orbits never close: bounded non-repeating rosettes. Sits exactly between the two Bertrand fixed points.' },
+  confine: { name: 'QCD confinement (linear)', beta: Math.sqrt(3), betaStr: 'β² = 3, β = √3', cap: 'The linear confining potential $V = kr$. Classically, $\\beta = \\sqrt{3}$: orbits precess endlessly. Quarks cannot escape because the potential grows without bound, but $\\sqrt{3}$ is irrational so the "orbit" never repeats.' },
+  yukawa: { name: 'Weak force (Yukawa)', beta: null, betaStr: 'β²(r) runs', cap: 'The Yukawa potential $V = -\\alpha e^{-mr}/r$ has a running $\\beta(r)$. At small $r$ it looks Coulombic ($\\beta \\approx 1$); the exponential kills the potential beyond the range $1/m$, driving $\\beta^2$ to infinity. No bound orbits at large radius.' },
+  cornell: { name: 'Cornell (QCD full)', beta: null, betaStr: 'β²(r): 1 → 3', cap: 'The full QCD potential $V = -\\alpha_s/r + kr$ interpolates from Coulomb ($\\beta^2 = 1$, asymptotic freedom) to linear confinement ($\\beta^2 = 3$). The crossover at $r \\sim \\alpha_s/k$ is where perturbative QCD fails.' }
+};
+
+function selectPot(key) {
+  currentPot = key;
+  document.querySelectorAll('.pot-card').forEach(c => c.classList.remove('active'));
+  document.querySelector(`[data-pot="${key}"]`).classList.add('active');
+  orbTrail.length = 0;
+  orbTheta = 0;
+
+  const pl = document.getElementById('paramLabel');
+  if (key === 'yukawa') { pl.style.display = ''; pl.childNodes[0].textContent = 'Yukawa range (1/m) '; }
+  else if (key === 'cornell') { pl.style.display = ''; pl.childNodes[0].textContent = 'αs/k ratio '; }
+  else { pl.style.display = 'none'; }
+
+  document.getElementById('potCaption').innerHTML = potInfo[key].cap;
+  // Re-render math in caption
+  if (window.renderMathInElement) renderMathInElement(document.getElementById('potCaption'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});
+}
+
+document.getElementById('eccSlider').addEventListener('input', function() {
+  ecc = parseFloat(this.value);
+  document.getElementById('eccVal').textContent = `e = ${ecc.toFixed(2)}`;
+  orbTrail.length = 0; orbTheta = 0;
+});
+document.getElementById('paramSlider').addEventListener('input', function() {
+  param = parseFloat(this.value);
+  document.getElementById('paramVal').textContent = currentPot === 'yukawa' ? `1/m = ${param.toFixed(1)}` : `αs/k = ${param.toFixed(1)}`;
+  orbTrail.length = 0; orbTheta = 0;
+});
+
+function potV(r) {
+  switch(currentPot) {
+    case 'newton': return -1/r;
+    case 'harmonic': return 0.5*r*r;
+    case 'mond': return Math.log(Math.max(r, 0.01));
+    case 'confine': return r;
+    case 'yukawa': return -Math.exp(-r/param)/r;
+    case 'cornell': return -param/r + r;
+    default: return -1/r;
+  }
+}
+
+function getBeta() {
+  const p = potInfo[currentPot];
+  if (p.beta) return p.beta;
+  if (currentPot === 'yukawa') return 1.0; // approximate for orbit drawing
+  if (currentPot === 'cornell') return 1.0 + (Math.sqrt(3)-1) * 0.5; // mid-range
+  return 1.0;
+}
+
+function orbR(th) {
+  const b = getBeta();
+  return 1.0 / (1 + ecc * Math.cos(b * th));
+}
+
+function drawPotAndOrbit() {
+  // --- Potential plot ---
+  const W = potC.width, H = potC.height;
+  pX.fillStyle = '#0c0e13';
+  pX.fillRect(0, 0, W, H);
+
+  const padL = 50, padR = 20, padT = 30, padB = 40;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const col = potColors[currentPot];
+
+  // r range
+  const rMin = 0.15, rMax = 5;
+  let vMin = Infinity, vMax = -Infinity;
+  const N = 300;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const r = rMin + (i/N) * (rMax - rMin);
+    let v = potV(r);
+    if (v > 10) v = 10;
+    if (v < -10) v = -10;
+    pts.push({r, v});
+    if (v < vMin) vMin = v;
+    if (v > vMax) vMax = v;
+  }
+  const vPad = (vMax - vMin) * 0.1;
+  vMin -= vPad; vMax += vPad;
+
+  function txP(r) { return padL + (r - rMin)/(rMax - rMin)*pw; }
+  function tyP(v) { return padT + (1-(v-vMin)/(vMax-vMin))*ph; }
+
+  // Axes
+  pX.strokeStyle = 'rgba(255,255,255,0.15)';
+  pX.lineWidth = 1;
+  pX.beginPath(); pX.moveTo(padL, padT); pX.lineTo(padL, padT+ph); pX.lineTo(padL+pw, padT+ph); pX.stroke();
+
+  // Zero line
+  if (vMin < 0 && vMax > 0) {
+    pX.strokeStyle = 'rgba(255,255,255,0.06)';
+    pX.setLineDash([3,3]);
+    pX.beginPath(); pX.moveTo(padL, tyP(0)); pX.lineTo(padL+pw, tyP(0)); pX.stroke();
+    pX.setLineDash([]);
+  }
+
+  // Curve
+  pX.strokeStyle = col;
+  pX.lineWidth = 2.5;
+  pX.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const x = txP(pts[i].r), y = tyP(pts[i].v);
+    if (i === 0) pX.moveTo(x, y); else pX.lineTo(x, y);
+  }
+  pX.stroke();
+
+  // Labels
+  pX.fillStyle = 'rgba(255,255,255,0.4)';
+  pX.font = '12px "IBM Plex Sans", sans-serif';
+  pX.textAlign = 'center';
+  pX.fillText('r', padL + pw/2, padT + ph + 28);
+  pX.textAlign = 'right';
+  pX.fillText('V(r)', padL - 8, padT + 12);
+
+  // Title
+  pX.fillStyle = col;
+  pX.font = 'bold 13px "IBM Plex Mono", monospace';
+  pX.textAlign = 'left';
+  pX.fillText(potInfo[currentPot].betaStr, padL + 10, padT + 16);
+
+  // --- Orbit plot ---
+  const OW = orbC.width, OH = orbC.height;
+  oX.fillStyle = 'rgba(12,14,19,0.04)';
+  oX.fillRect(0, 0, OW, OH);
+
+  const cx = OW/2, cy = OH/2, sc = OW * 0.25;
+
+  if (orbTrail.length < 2) {
+    oX.fillStyle = '#0c0e13';
+    oX.fillRect(0, 0, OW, OH);
+    oX.fillStyle = 'rgba(201,168,76,0.5)';
+    oX.beginPath(); oX.arc(cx, cy, 4, 0, Math.PI*2); oX.fill();
+    oX.strokeStyle = 'rgba(255,255,255,0.04)';
+    oX.lineWidth = 1;
+    for (let i = 1; i <= 4; i++) { oX.beginPath(); oX.arc(cx, cy, sc*i*0.4, 0, Math.PI*2); oX.stroke(); }
+  }
+
+  for (let i = 0; i < 3; i++) {
+    orbTheta += 0.018;
+    const r = orbR(orbTheta);
+    if (r > 0 && r < 8) {
+      orbTrail.push({ x: cx + sc*r*Math.cos(orbTheta), y: cy - sc*r*Math.sin(orbTheta) });
+    }
+  }
+  if (orbTrail.length > 5000) orbTrail.splice(0, 3);
+
+  if (orbTrail.length > 1) {
+    const last = orbTrail.length - 1;
+    for (let i = Math.max(0, last-700); i < last; i++) {
+      const a = (i - Math.max(0, last-700)) / 700;
+      const c = potColors[currentPot];
+      oX.globalAlpha = a * 0.8;
+      oX.fillStyle = c;
+      oX.fillRect(orbTrail[i].x - 0.8, orbTrail[i].y - 0.8, 1.6, 1.6);
+    }
+    oX.globalAlpha = 1;
+    const cur = orbTrail[last];
+    oX.fillStyle = '#fff';
+    oX.beginPath(); oX.arc(cur.x, cur.y, 4, 0, Math.PI*2); oX.fill();
+  }
+
+  requestAnimationFrame(drawPotAndOrbit);
+}
+drawPotAndOrbit();
+
+// ============================================================
+// BETA AXIS
+// ============================================================
+const axC = document.getElementById('axisCanvas');
+const aX = axC.getContext('2d');
+
+function drawAxis() {
+  const W = axC.width, H = axC.height;
+  aX.fillStyle = '#0c0e13';
+  aX.fillRect(0, 0, W, H);
+
+  const padL = 60, padR = 40;
+  const axisY = H * 0.45;
+  const axisW = W - padL - padR;
+
+  // β² range: 0 to 5
+  const bMax = 5;
+  function toX(b2) { return padL + (b2 / bMax) * axisW; }
+
+  // Main axis
+  aX.strokeStyle = 'rgba(255,255,255,0.25)';
+  aX.lineWidth = 2;
+  aX.beginPath();
+  aX.moveTo(padL, axisY); aX.lineTo(padL + axisW, axisY);
+  aX.stroke();
+
+  // Tick marks
+  aX.fillStyle = 'rgba(255,255,255,0.4)';
+  aX.font = '13px "IBM Plex Mono", monospace';
+  aX.textAlign = 'center';
+  for (let b = 0; b <= 5; b++) {
+    const x = toX(b);
+    aX.strokeStyle = 'rgba(255,255,255,0.2)';
+    aX.lineWidth = 1;
+    aX.beginPath(); aX.moveTo(x, axisY - 6); aX.lineTo(x, axisY + 6); aX.stroke();
+    aX.fillText(b.toString(), x, axisY + 24);
+  }
+  aX.fillText('β²', padL + axisW + 20, axisY + 5);
+
+  // Bertrand fixed points (highlighted)
+  [1, 4].forEach(b2 => {
+    const x = toX(b2);
+    aX.fillStyle = 'rgba(201,168,76,0.15)';
+    aX.fillRect(x - 12, axisY - 50, 24, 100);
+    aX.strokeStyle = '#c9a84c';
+    aX.lineWidth = 2;
+    aX.setLineDash([]);
+    aX.beginPath(); aX.moveTo(x, axisY - 50); aX.lineTo(x, axisY + 50); aX.stroke();
+  });
+
+  // Labels for Bertrand points
+  aX.fillStyle = '#c9a84c';
+  aX.font = 'bold 11px "IBM Plex Sans", sans-serif';
+  aX.fillText('BERTRAND', toX(1), axisY - 58);
+  aX.fillText('BERTRAND', toX(4), axisY - 58);
+  aX.font = '11px "IBM Plex Sans", sans-serif';
+  aX.fillText('Closed orbits', toX(1), axisY - 44);
+  aX.fillText('Closed orbits', toX(4), axisY - 44);
+
+  // Place potentials
+  const pots = [
+    { b2: 1, label: 'Gravity\nCoulomb\nStrong (UV)', color: '#4a8ec2', y: 30 },
+    { b2: 2, label: 'MOND\n(log)', color: '#c9a84c', y: 30 },
+    { b2: 3, label: 'QCD\nconfine', color: '#9b6dbf', y: 30 },
+    { b2: 4, label: 'Harmonic\n(shell thm)', color: '#3da67a', y: 30 },
+  ];
+
+  pots.forEach(p => {
+    const x = toX(p.b2);
+    // Dot
+    aX.fillStyle = p.color;
+    aX.beginPath(); aX.arc(x, axisY, 6, 0, Math.PI*2); aX.fill();
+    // Label
+    const lines = p.label.split('\n');
+    aX.fillStyle = p.color;
+    aX.font = '12px "IBM Plex Sans", sans-serif';
+    lines.forEach((line, i) => {
+      aX.fillText(line, x, axisY + p.y + i * 15);
+    });
+  });
+
+  // Running β arrows
+  // Yukawa: 1 → ∞
+  aX.strokeStyle = '#d45a3b';
+  aX.lineWidth = 2;
+  aX.setLineDash([4, 3]);
+  const yuk_y = axisY - 22;
+  aX.beginPath(); aX.moveTo(toX(1), yuk_y); aX.lineTo(toX(4.8), yuk_y); aX.stroke();
+  aX.setLineDash([]);
+  // arrowhead
+  aX.fillStyle = '#d45a3b';
+  aX.beginPath();
+  aX.moveTo(toX(4.8), yuk_y);
+  aX.lineTo(toX(4.8) - 6, yuk_y - 4);
+  aX.lineTo(toX(4.8) - 6, yuk_y + 4);
+  aX.fill();
+  aX.font = '11px "IBM Plex Sans", sans-serif';
+  aX.textAlign = 'left';
+  aX.fillText('Yukawa (→ ∞)', toX(2.2), yuk_y - 6);
+
+  // Cornell: 1 → 3
+  aX.strokeStyle = '#4abec2';
+  aX.lineWidth = 2;
+  aX.setLineDash([4, 3]);
+  const cor_y = axisY - 36;
+  aX.beginPath(); aX.moveTo(toX(1), cor_y); aX.lineTo(toX(3), cor_y); aX.stroke();
+  aX.setLineDash([]);
+  aX.fillStyle = '#4abec2';
+  aX.beginPath();
+  aX.moveTo(toX(3), cor_y);
+  aX.lineTo(toX(3) - 6, cor_y - 4);
+  aX.lineTo(toX(3) - 6, cor_y + 4);
+  aX.fill();
+  aX.textAlign = 'left';
+  aX.fillText('Cornell (1 → 3)', toX(1.4), cor_y - 6);
+
+  aX.textAlign = 'center';
+}
+drawAxis();
+
+// ============================================================
+// RUNNING β²(r) PANEL
+// ============================================================
+const runC = document.getElementById('runCanvas');
+const rX2 = runC.getContext('2d');
+
+function drawRunning() {
+  const W = runC.width, H = runC.height;
+  rX2.fillStyle = '#0c0e13';
+  rX2.fillRect(0, 0, W, H);
+
+  const mYuk = parseFloat(document.getElementById('yukMass').value);
+  const kStr = parseFloat(document.getElementById('strTens').value);
+  document.getElementById('yukMassVal').textContent = `m = ${mYuk.toFixed(1)}`;
+  document.getElementById('strTensVal').textContent = `k = ${kStr.toFixed(1)}`;
+
+  const padL = 60, padR = 30, padT = 30, padB = 45;
+  const pw = W - padL - padR, ph = H - padT - padB;
+
+  const rMin = 0.1, rMax = 6;
+  const b2Min = -1, b2Max = 6;
+
+  function toX(r) { return padL + (r - rMin)/(rMax - rMin)*pw; }
+  function toY(b2) { return padT + (1 - (b2 - b2Min)/(b2Max - b2Min))*ph; }
+
+  // Grid
+  rX2.strokeStyle = 'rgba(255,255,255,0.06)';
+  rX2.lineWidth = 1;
+  for (let b = 0; b <= 5; b++) {
+    rX2.beginPath(); rX2.moveTo(padL, toY(b)); rX2.lineTo(padL + pw, toY(b)); rX2.stroke();
+  }
+
+  // Bertrand lines
+  [1, 4].forEach(b2 => {
+    rX2.strokeStyle = 'rgba(201,168,76,0.2)';
+    rX2.setLineDash([4,4]);
+    rX2.beginPath(); rX2.moveTo(padL, toY(b2)); rX2.lineTo(padL+pw, toY(b2)); rX2.stroke();
+    rX2.setLineDash([]);
+  });
+  // β²=2 and 3
+  [2, 3].forEach(b2 => {
+    rX2.strokeStyle = 'rgba(255,255,255,0.05)';
+    rX2.setLineDash([3,3]);
+    rX2.beginPath(); rX2.moveTo(padL, toY(b2)); rX2.lineTo(padL+pw, toY(b2)); rX2.stroke();
+    rX2.setLineDash([]);
+  });
+
+  // Zero line
+  rX2.strokeStyle = 'rgba(255,255,255,0.12)';
+  rX2.setLineDash([5,5]);
+  rX2.beginPath(); rX2.moveTo(padL, toY(0)); rX2.lineTo(padL+pw, toY(0)); rX2.stroke();
+  rX2.setLineDash([]);
+
+  const N = 400;
+
+  // Yukawa β²(r): V = -exp(-mr)/r
+  // V' = (m/r + 1/r²)exp(-mr), V'' = -(m²/r + 2m/r² + 2/r³)exp(-mr)
+  // For circular orbit: β² from epicyclic analysis
+  // Simplified: β² ≈ 1 + mr + (mr)²/2 ... rises from 1
+  rX2.strokeStyle = '#d45a3b';
+  rX2.lineWidth = 2.5;
+  rX2.beginPath();
+  let ys = false;
+  for (let i = 0; i <= N; i++) {
+    const r = rMin + (i/N)*(rMax - rMin);
+    const mr = mYuk * r;
+    // Exact for Yukawa: β² = 1 + mr(2+mr)/(1+mr)
+    const b2 = 1 + mr * (2 + mr) / (1 + mr);
+    if (b2 > b2Max + 1) continue;
+    const x = toX(r), y = toY(Math.min(b2, b2Max));
+    if (!ys) { rX2.moveTo(x, y); ys = true; } else rX2.lineTo(x, y);
+  }
+  rX2.stroke();
+
+  // Cornell β²(r): V = -α/r + kr
+  // V' = α/r² + k, V'' = -2α/r³
+  // Epicyclic: β² = (rV'' + 3V')/V' ... = (−2α/r² + 3α/r² + 3k)/(α/r² + k) = (α/r² + 3k)/(α/r² + k)
+  // At r→0: β²→1; at r→∞: β²→3
+  const alpha_c = 1.0;
+  rX2.strokeStyle = '#9b6dbf';
+  rX2.lineWidth = 2.5;
+  rX2.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const r = rMin + (i/N)*(rMax - rMin);
+    const ar2 = alpha_c / (r*r);
+    const b2 = (ar2 + 3*kStr) / (ar2 + kStr);
+    const x = toX(r), y = toY(b2);
+    if (i === 0) rX2.moveTo(x, y); else rX2.lineTo(x, y);
+  }
+  rX2.stroke();
+
+  // Kottler β²(r): simplified as 1 - 6/x where x = r/rs
+  // Map r range [0.1, 6] -> [3, 30] in rs units
+  rX2.strokeStyle = '#4a8ec2';
+  rX2.lineWidth = 2.5;
+  rX2.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const r = rMin + (i/N)*(rMax - rMin);
+    const x_rs = 3 + r * 5; // maps to [3, 33] rs
+    const b2 = 1 - 6/x_rs;
+    const px = toX(r), py = toY(b2);
+    if (i === 0) rX2.moveTo(px, py); else rX2.lineTo(px, py);
+  }
+  rX2.stroke();
+
+  // Axes
+  rX2.strokeStyle = 'rgba(255,255,255,0.25)';
+  rX2.lineWidth = 1;
+  rX2.beginPath();
+  rX2.moveTo(padL, padT); rX2.lineTo(padL, padT+ph); rX2.lineTo(padL+pw, padT+ph);
+  rX2.stroke();
+
+  // Labels
+  rX2.fillStyle = 'rgba(255,255,255,0.5)';
+  rX2.font = '12px "IBM Plex Sans", sans-serif';
+  rX2.textAlign = 'center';
+  rX2.fillText('r (natural units)', padL + pw/2, padT + ph + 35);
+  rX2.textAlign = 'right';
+  for (let b = 0; b <= 5; b++) {
+    rX2.fillText(b.toString(), padL - 8, toY(b) + 4);
+  }
+  rX2.fillText('β²', padL - 8, padT + 8);
+
+  // Bertrand labels
+  rX2.fillStyle = 'rgba(201,168,76,0.5)';
+  rX2.font = '11px "IBM Plex Sans", sans-serif';
+  rX2.textAlign = 'left';
+  rX2.fillText('β²=1 (Kepler/Coulomb)', padL + pw - 170, toY(1) - 6);
+  rX2.fillText('β²=4 (Harmonic)', padL + pw - 130, toY(4) - 6);
+
+  // Legend
+  rX2.font = '12px "IBM Plex Sans", sans-serif';
+  const lx = padL + 12, ly = padT + 14;
+  [{c:'#d45a3b',t:'Yukawa'},{c:'#9b6dbf',t:'Cornell'},{c:'#4a8ec2',t:'Kottler (grav)'}].forEach((item, i) => {
+    rX2.fillStyle = item.c;
+    rX2.fillRect(lx, ly + i*18, 14, 3);
+    rX2.fillText(item.t, lx + 20, ly + i*18 + 5);
+  });
+}
+
+document.getElementById('yukMass').addEventListener('input', drawRunning);
+document.getElementById('strTens').addEventListener('input', drawRunning);
+drawRunning();
+</script>
+</body>
+</html>
