@@ -226,35 +226,35 @@ canvas { display: block; border-radius: 8px; }
 </head>
 <body>
 
-<div class="topbar">Gauging Potentials </div>
+<div class="topbar">Orbital Dynamics & Gauge Theory</div>
 
 <div class="hero">
-  <div class="kicker">Looping through Orbital Dynamics</div>
-  <h1>The Potential of Potentials</h1>
-  <p class="deck">Every force in nature can be described by a potential. Every potential determines a frequency ratio, $\beta$. This single parameter classifies orbits, predicts confinement, and connects gravity to the strong force.</p>
+  <div class="kicker">Looping Through Orbital Dynamics</div>
+  <h1>Gauging Potentials</h1>
+  <p class="deck">Two questions, one answer. How many times does an orbit breathe per revolution? What phase does an electron accumulate around a solenoid? Both are numbers extracted by going around a loop and asking what has changed. Both are invariants of a potential that is itself unobservable.</p>
 </div>
 
 <article>
 
-<p class="lead">Eddington warned us that potentials are defined in circles: potentials determine intervals, intervals require clocks, clocks involve mass, and mass is defined through potentials. Yet these circularly defined objects carry real physical content. If we are to believe Aharonov and Bohm, the gauge potential is no mere interlocutor but an ontological object of repute. And the frequency ratio $\beta$ is the gauge-invariant quantity that extracts the physics from the circularity.</p>
+<p class="lead">Physics has a quiet obsession with loops. Send a planet around its star and count how many times it wobbles in and out: that ratio is $\beta$, and it tells you whether the orbit closes. Send an electron around a solenoid in a region where no force acts: the phase it accumulates, the Aharonov-Bohm holonomy, tells you the potential is physically real. In both cases, nothing observable happens at any single point along the path. The physics is in the going-around.</p>
 
-<p>The central idea is this: for any central-force potential $V(r) \propto r^n$, the ratio of the radial oscillation frequency to the orbital frequency is</p>
+<p>This is not a coincidence. Potentials, the objects that encode forces, are notoriously unobservable pointwise. They are defined in circles (Eddington showed this: potentials define intervals, intervals need clocks, clocks embody mass, mass is expressed through potentials). Yet when you integrate a potential around a closed loop, something gauge-invariant falls out: a phase in quantum mechanics, a frequency ratio in orbital mechanics. The loop is the instrument that extracts physical content from a gauge-variant object. This interactive companion explores both extractions side by side.</p>
 
-<div class="eq">
-  <div class="label">The frequency ratio</div>
-  $$\beta^2 = n + 2$$
-</div>
-
-<p>When $\beta$ is rational, orbits close. When $\beta = 1$ or $\beta = 2$, they close at <em>every</em> amplitude (Bertrand's theorem). For all other values, the orbit precesses.</p>
-
-<p>The word "potential" will be used here in three related but distinct senses: classical central potentials $V(r)$ that generate forces via $F = -\nabla V$; gauge potentials $A_\mu$ whose physics lives in the field strength $F_{\mu\nu}$ locally but in holonomy globally (Aharonov-Bohm); and effective inter-particle potentials that arise in QFT (Yukawa, Cornell), which are not fundamental classical objects but can be structurally classified by the same diagnostic. The common thread is that each admits an invariant extracted from a potential description: a frequency ratio $\beta = \Omega_r/\Omega_\theta$ in orbital dynamics, and a phase in the Aharonov-Bohm effect. In both cases, the potential is not directly observable pointwise, yet it organises observable structure globally.</p>
+<p>The word "potential" will be used in three related but distinct senses: classical central potentials $V(r)$ that generate forces via $F = -\nabla V$; gauge potentials $A_\mu$ whose physics lives in the field strength $F_{\mu\nu}$ locally but in holonomy globally (Aharonov-Bohm); and effective inter-particle potentials that arise in QFT (Yukawa, Cornell), which are not fundamental classical objects but can be structurally classified by the same diagnostic. The common thread is that each admits an invariant extracted by going around a loop.</p>
 
 <div class="sep"></div>
 
 <h3>The Catalogue</h3>
 <h2>Six Potentials, One Parameter</h2>
 
-<p>The fundamental potentials of nature, from the Newtonian $1/r$ through the Standard Model gauge potentials to the MOND logarithmic form, can each be assigned a $\beta^2$ value. Click any card to see its orbit and potential shape:</p>
+<p>For any central-force potential $V(r) \propto r^n$, the epicyclic frequency ratio gives:</p>
+
+<div class="eq">
+  <div class="label">The Bertrand parameter</div>
+  $$\beta^2 = n + 2$$
+</div>
+
+<p>When $\beta$ is rational, orbits close. When $\beta = 1$ or $\beta = 2$, they close at <em>every</em> eccentricity (Bertrand's theorem). For all other values, the orbit precesses. The fundamental potentials of nature, from the Newtonian $1/r$ through the Standard Model gauge potentials to the MOND logarithmic form, can each be assigned a $\beta^2$ value. Click any card to see its orbit and potential shape:</p>
 
 <div class="pot-grid">
   <div class="pot-card active" data-pot="newton" onclick="selectPot('newton')">
@@ -1191,3 +1191,5 @@ drawAB();
 </script>
 </body>
 </html>
+
+
